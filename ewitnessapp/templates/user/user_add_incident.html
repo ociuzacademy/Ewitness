@@ -1,0 +1,119 @@
+{% extends 'user/user_home.html' %}
+{% block content%}
+
+        
+        <!-- Start Header Section -->
+        <div class="page-header">
+            <div class="overlay">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h1>Upload here</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Header Section -->
+        
+        
+        
+        
+        
+        
+
+        
+        <!-- Start Contact Us Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="section-title text-center wow fadeInDown" data-wow-duration="2s" data-wow-delay="50ms">
+                        <h2>Upload Incident</h2>
+                        <!-- <p>User Registeration</p> -->
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-12">
+                    <form name="sentMessage" action = "/user_add_incident/" method='post' id="contactForm" novalidate enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-md-6 wow fadeInLeft" data-wow-duration="2s" data-wow-delay="600ms">
+                                
+                                
+                                <div class="form-group">
+                                    <label for="incidentFile">Upload Incident  Image:</label><br>
+                                    <input type="file" class="form-control" name="incidentimage" id="incidentFile"  required>
+                                    <p class="help-block text-danger"></p>
+                                </div>
+                                <div class="form-group">
+                                    <label for="incidentFile">Upload Incident Video :</label><br>
+                                    <input type="file" class="form-control" name="incidentvideo" id="incidentFile"  required>
+                                    <p class="help-block text-danger"></p>
+                                </div>
+
+                                <div class="form-group">
+                                    <input type="date" class="form-control" placeholder="Date*" name="date" id="plc"  required>
+                                    <p class="help-block text-danger"></p>
+            
+                                </div>
+                                <div class="form-group">
+                                    <input type="time" class="form-control" placeholder="time *" name="time" id="plc"  required>
+                                    <p class="help-block text-danger"></p>
+            
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" class="form-control" placeholder="Current Address  *" name="plc" id="plc"  required>
+                                    <p class="help-block text-danger"></p>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <button id="locButton">Get Location</button><br>
+                                   </div>
+     
+                                     <div class="form-group">
+                                         <input type="text" class="form-control" placeholder="  " name="location" id="location"  required >
+                                         <p class="help-block text-danger"></p>
+                                     </div> 
+                                
+                            </div>
+                          
+                            <div class="clearfix"></div>
+                            <div class="col-lg-12 text-center wow zoomIn" data-wow-duration="1s" data-wow-delay="600ms">
+                                <div id="success"></div>
+                                <button type="submit" class="btn btn-primary">Upload</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+
+
+
+    <script>
+        const locButton = document.getElementById("locButton");
+        const locInput = document.getElementById("location");
+    
+        locButton.addEventListener("click", function(event) {
+            event.preventDefault();
+            getLocation();
+        });
+    
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(addInput);
+            } else {
+                locInput.value = "Geolocation is not supported by this browser.";
+            }
+        }
+    
+        function addInput(position) {
+            locInput.value = position.coords.latitude + ", " + position.coords.longitude;
+        }
+    </script>
+    {% endblock %}

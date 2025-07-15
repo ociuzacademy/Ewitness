@@ -1,0 +1,89 @@
+{% extends 'police/police_home.html' %}
+{% block content %}
+        <!-- Start Header Section -->
+        <div class="page-header">
+            <div class="overlay">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h1>Updated Details</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Header Section -->
+        
+        
+        
+        
+        
+        <!-- Start Portfolio Section -->
+        <section id="portfolio" class="portfolio-section-1">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        
+                        <!-- Start Portfolio items -->
+                        <div class="container-fluid py-5">
+                            <div class="container">
+                                <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
+                                    <h1 class="text-primary mb-5"><span class="fw-light text-dark"></span></h1>
+                                </div>
+                                <div class="row g-25">
+                                    <div class="col-lg-30 wow fadeIn" data-wow-delay="0.1s">
+                                        <div class="wow fadeIn" data-wow-delay="0.3s">
+                                            <form action="" method="post">
+                                                {% csrf_token %}
+                                                <table class="table" border="" style="color: black;">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Sl.No.</th>
+                                                            <th>Incident Image</th>
+                                                            <th>Incident Video</th>
+                                                            <th>Name       </th>
+                                                            <th>E-mail      </th>
+                                                           
+                                                            <th>Phone</th>
+                                                            
+                                                             <th>Incident Location</th>
+                                                             <th>Case Number</th>
+                                                             <th>Report</th>
+                                                             <!-- <th></th> -->
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {% for x in data %}
+                                                        <tr>
+                                                            <td>{{forloop.counter}}</td>
+                                                            <td><img src="{{ x.incident_id.incidentimage.url }}" style="width: 200px; height: 140 px;" alt="Image"></td>
+                                                            <td><video controls style="width: 200px; height: 120px;">
+                                                                <source src="{{ x.incident_id.incidentvideo.url }}" type="video/mp4"></td>
+                                                            <td>{{x.user_id.name}}</td>
+                                                            <td>{{x.user_id.email}}</td>
+                                                           
+                                                            <td>{{x.user_id.phn}}</td>
+                                                           
+                                                            <td>{{x.incident_id.plc}}</td>
+                                                            <td>{{x.incident_id.case_id}}</td>
+                                                            <td>{{x.status}}</td>
+                                                            <td><a href="/police_close_case/?id={{x.id}}" class="btn btn-primary w-55 py-6"> Closed</a></td>
+                                                           
+                                                        </tr>
+                                                        {% endfor %}
+                                                    </tbody>
+                                                </table>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Portfolio items -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End Portfolio Section -->
+
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'police/police_home.html' %}
+{% block content %}
+        <!-- Start Header Section -->
+        <div class="page-header">
+            <div class="overlay">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h1>Hospital Confirmation</h1>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- End Header Section -->
+        
+        
+        
+        
+        
+        <!-- Start Portfolio Section -->
+        <section id="portfolio" class="portfolio-section-1">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-12">
+                        
+                        <!-- Start Portfolio items -->
+                        <div class="container-fluid py-5">
+                            <div class="container">
+                                <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
+                                    <h1 class="text-primary mb-5"><span class="fw-light text-dark"></span></h1>
+                                </div>
+                                <div class="row g-25">
+                                    <div class="col-lg-30 wow fadeIn" data-wow-delay="0.1s">
+                                        <div class="wow fadeIn" data-wow-delay="0.3s">
+                                            <form action="" method="post">
+                                                {% csrf_token %}
+                                                <table class="table" border="1" style="color: black;">
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Sl.No.</th>                                                       
+                                                            <th>Hospital Name</th>
+                                                            <th>Contact Number</th>
+                                                            <th>Address</th>
+                                                             <th>Report</th> 
+                                                             <!-- <th></th>  -->
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        {% for x in data %}
+                                                        <tr>
+                                                            <td>{{forloop.counter}}</td>
+                                            
+                                                            <td>{{x.hospital_id.name}}</td>
+                                                            <td>{{x.hospital_id.phn}}</td>
+                                                            <td>{{x.hospital_id.adrs}}</td>
+                                                            <td>{{x.status}}</td>
+                                                           
+                                                        </tr>
+                                                        {% endfor %}
+                                                    </tbody>
+                                                </table>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Portfolio items -->
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- End Portfolio Section -->
+
+{% endblock %}

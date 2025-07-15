@@ -1,0 +1,73 @@
+{% extends 'police/police_home.html' %}
+{% block content %}
+
+
+<!-- Start Header Section -->
+<div class="page-header">
+    <div class="overlay">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <h1>Add Report</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Header Section -->
+
+
+
+
+
+
+
+
+<!-- Start Contact Us Section -->
+<section id="contact" class="contact">
+<div class="container">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="section-title text-center wow fadeInDown" data-wow-duration="2s" data-wow-delay="50ms">
+                <h2>Report</h2>
+                <!-- <p>Duis aute irure dolor in reprehenderit in voluptate</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+        
+            <form name="sentMessage" action = "/police_add_report/" method='post' id="contactForm" novalidate>
+                {% csrf_token %}
+              
+                <div class="row">
+                    {% for i in data %}
+                    <div class="col-md-6 wow fadeInLeft" data-wow-duration="2s" data-wow-delay="600ms">
+                        <div class="form-group"></div>
+                        <input type="hidden" name="incident_id" value="{{ i.id }}">
+                        <input type="hidden" name="user_id" value="{{i.user_id.id}}">
+
+                    </div>
+                    {% endfor %}
+
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Report *" name="report" id="report" required data-validation-required-message="Please enter your report."></textarea>
+                            <p class="help-block text-danger"></p>
+                        </div>
+                       
+                        
+                    </div>
+                  
+                    <div class="clearfix"></div>
+                    <div class="col-lg-12 text-center wow zoomIn" data-wow-duration="1s" data-wow-delay="600ms">
+                        <div id="success"></div>
+                        <button type="submit" class="btn btn-primary">Register</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+</section>
+{% endblock %}

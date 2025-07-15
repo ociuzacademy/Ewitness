@@ -1,0 +1,415 @@
+<!doctype html>
+<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
+<!--[if (gte IE 9)|!(IE)]><html lang="en" class="no-js"> <![endif]-->
+<html lang="en">
+
+<head>
+
+    <!-- Basic -->
+    <title>E-Witness | Home</title>
+
+    <!-- Define Charset -->
+    <meta charset="utf-8">
+
+    <!-- Responsive Metatag -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <!-- Page Description and Author -->
+    <meta name="description" content="Sulfur - Responsive HTML5 Template">
+    <meta name="author" content="Shahriyar Ahmed">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Add some basic styles to make the dropdown look good */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        li {
+            display: inline-block;
+            margin-right: 10px;
+        }
+
+        a {
+            text-decoration: none;
+            color: black;
+            padding: 8px 12px;
+            display: block;
+            position: relative;
+        }
+
+        /* Style the dropdown menu */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+    </style>
+    <!-- Bootstrap CSS  -->
+    <link rel="stylesheet" href="/static/asset/bootstrap/css/bootstrap.min.css" type="text/css">
+
+    <!-- Font Awesome CSS -->
+    <link rel="stylesheet" href="/static/asset/font-awesome/css/font-awesome.min.css" type="text/css">
+
+    <!-- Owl Carousel CSS -->
+    <link rel="stylesheet" href="/static/asset/css/owl.carousel.css" type="text/css">
+    <link rel="stylesheet" href="/static/asset/css/owl.theme.css" type="text/css">
+    <link rel="stylesheet" href="/static/asset/css/owl.transitions.css" type="text/css">
+
+    <!-- Css3 Transitions Styles  -->
+    <link rel="stylesheet" type="text/css" href="/static/asset/css/animate.css">
+
+    <!-- Lightbox CSS -->
+    <link rel="stylesheet" type="text/css" href="/static/asset/css/lightbox.css">
+
+    <!-- Sulfur CSS Styles  -->
+    <link rel="stylesheet" type="text/css" href="/static/asset/css/style.css">
+
+    <!-- Responsive CSS Style -->
+    <link rel="stylesheet" type="text/css" href="/static/asset/css/responsive.css">
+
+
+    <script src="/static/asset/js/modernizrr.js"></script>
+
+
+</head>
+
+<body>
+
+    <header class="clearfix">
+
+        <!-- Start Top Bar -->
+       <!-- .container -->
+        <!-- End Top Bar -->
+        <style>
+            /* Add a background image to the navbar */
+            .navbar-top {
+                background-image: url('/static/images/banner.jpg');
+                background-size: cover; /* Adjust this property as needed */
+                background-repeat: no-repeat;
+                background-position: center center;
+                color: #161515; /* Adjust the text color for better visibility on the background */
+            }
+        </style>
+        <!-- Start  Logo & Naviagtion  -->
+
+        <div class="navbar navbar-default navbar-top">
+            <div class="container">
+                <div class="navbar-header">
+                    <!-- Stat Toggle Nav Link For Mobiles -->
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                    <!-- End Toggle Nav Link For Mobiles -->
+                    <a class="navbar-brand" href="#">E-Witness</a>
+                </div>
+                <div class="navbar-collapse collapse">
+
+                    <!-- Start Navigation List -->
+                    <ul class="nav navbar-nav navbar-right">
+                        <li>
+                            <a class="" href="/user_home/">Home</a>
+                        </li>
+                        <li>
+                            <a href="/user_profile/">Profile</a>
+                        </li>
+                        <li>
+                            <a href="/user_view_case_status/">Case Details</a>
+                        </li>
+
+                        <!-- <li>
+                            <a href="/user_register/">User Register</a>
+                        </li>
+                        <li>
+                            <a href="/police_register/">Police Register</a>
+                        </li> -->
+                        <li class="nav-item dropdown"
+                         style="visibility: visible !important;opacity: 1 !important;position: relative !important;width: auto  !important;">
+                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Incident
+                            </a>
+                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                                <a class="dropdown-item" href="/user_add_incident/">Upload</a>
+                                <a class="dropdown-item" href="/user_view_verified_details/">Further Details </a>
+                                <a class="dropdown-item" href="/user_search_patient_condition/">Patient's  Condtition</a>
+                            </div>
+                        </li>
+                      
+
+                        <!-- <ul>
+                                <li class="dropdown">
+                                    <a href="#">Registration</a>
+                                    <div class="dropdown-content">
+                                        <a href="/user_register/">User Register</a>
+                                        <a href="/police_register/">Police Register</a>
+                                    </div>
+                                </li>
+                            </ul> -->
+
+                        <!-- <li>
+                                <a href="/login/">Login</a>
+                                <ul class="dropdown">
+                                    <li>
+                                        <a href="blog-item.html">Item Page</a>
+                                    </li>
+                                </ul>
+                            </li> -->
+                        <li><a href="/logout/">logout</a>
+                        </li>
+                    </ul>
+                    <!-- End Navigation List -->
+                </div>
+            </div>
+        </div>
+        <!-- End Header Logo & Naviagtion -->
+
+    </header>
+    {% block content %}
+
+    <!-- Start Header Section -->
+     <!-- Start Header Section -->
+     <div class="banner">
+        <div class="overlay">
+            <div class="container">
+                <div class="intro-text">
+                    <h1>Welcome To The <span>E-Witness</span></h1>
+                    <p>Upload your incident with the <br> power of a digital media platform</p>
+                   
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Header Section -->
+
+
+    <!-- Start About Us Section -->
+    <section id="about-section" class="about-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="section-title text-center wow fadeInDown" data-wow-duration="2s" data-wow-delay="50ms">
+                        <h2>About Us</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-5">
+                    <div class="about-img">
+                        <img src="/static/asset/images/corporate1.jpg" class="img-responsive" alt="About images">
+                        <div class="head-text">
+                            <p></p>
+                            <span></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <div class="about-text">
+                        <p>A particular case is a particular situation or incident, especially one that you are using as an individual example or instance of something.</p>
+                    </div>
+
+                   
+
+                </div>
+
+
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Start Call to Action Section -->
+   
+    <!-- End Call to Action Section -->
+
+
+
+
+    <!-- Start Team Member Section -->
+   
+    <!-- End Team Member Section -->
+
+
+    <!-- Start Portfolio Section -->
+   
+    <!-- End Portfolio Section -->
+
+
+    <!-- Start Service Section -->
+   
+    <!-- Start Service Section -->
+
+
+
+    <!-- Start Testimonial Section -->
+   
+    <!-- End Testimonial Section -->
+
+
+    <!-- Start Client Section -->
+    
+    <!-- End Client Section -->
+    {% endblock %}
+
+
+    <!-- Start Footer Section -->
+    <section id="footer-section" class="footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="section-heading-2">
+                        <h3 class="section-title">
+                            <span>Office Address</span>
+                        </h3>
+                    </div>
+
+                    <div class="footer-address">
+                        <ul>
+                            <li class="footer-contact"><i class="fa fa-home"></i>123, Second Street name, Address</li>
+                            <li class="footer-contact"><i class="fa fa-envelope"></i><a href="#">info@domain.com</a>
+                            </li>
+                            <li class="footer-contact"><i class="fa fa-phone"></i>+1 (123) 456-7890</li>
+                            <li class="footer-contact"><i class="fa fa-globe"></i><a href="#"
+                                    target="_blank">www.domain.com</a></li>
+                        </ul>
+                    </div>
+                </div><!--/.col-md-3 -->
+
+
+                <div class="col-md-3">
+                    <div class="section-heading-2">
+                        <h3 class="section-title">
+                            <span></span>
+                        </h3>
+                    </div>
+
+                    <div class="latest-tweet">
+                        <div class="media">
+                            <div class="media-left">
+                            </div>
+                            <div class="media-body">
+                                <h4 class="media-heading"></h4>
+                                <p></p>
+                            </div>
+                        </div>
+                    </div>
+                </div><!--/.col-md-3 -->
+
+                <div class="col-md-3">
+                    <div class="section-heading-2">
+                        <h3 class="section-title">
+                            <span></span>
+                        </h3>
+                    </div>
+                    <div class="subscription">
+                        <p></p>
+                        <div class="form-group">
+                           
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="section-heading-2">
+                        <h3 class="section-title">
+                            <span>FLICKR STREAM</span>
+                        </h3>
+                    </div>
+
+                    <div class="flickr-widget">
+                        <ul class="flickr-list">
+                            <li>
+                                <a href="/static/asset/images/portfolio/img1.jpg" data-lightbox="picture-1">
+                                    <img src="/static/asset/images/portfolio/img1.jpg" alt="" class="img-responsive">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/static/asset/images/portfolio/img2.jpg" data-lightbox="picture-2">
+                                    <img src="/static/asset/images/portfolio/img2.jpg" alt="" class="img-responsive">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/static/asset/images/portfolio/img3.jpg" data-lightbox="picture-3">
+                                    <img src="/static/asset/images/portfolio/img3.jpg" alt="" class="img-responsive">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/static/asset/images/portfolio/img4.jpg" data-lightbox="picture-4">
+                                    <img src="/static/asset/images/portfolio/img4.jpg" alt="" class="img-responsive">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/static/asset/images/portfolio/img5.jpg" data-lightbox="picture-5">
+                                    <img src="/static/asset/images/portfolio/img5.jpg" alt="" class="img-responsive">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/static/asset/images/portfolio/img6.jpg" data-lightbox="picture-6">
+                                    <img src="/static/asset/images/portfolio/img6.jpg" alt="" class="img-responsive">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/static/asset/images/portfolio/img1.jpg" data-lightbox="picture-7">
+                                    <img src="/static/asset/images/portfolio/img1.jpg" alt="" class="img-responsive">
+                                </a>
+                            </li>
+                            <li>
+                                <a href="/static/asset/images/portfolio/img2.jpg" data-lightbox="picture-8">
+                                    <img src="/static/asset/images/portfolio/img2.jpg" alt="" class="img-responsive">
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div><!--/.col-md-3 -->
+            </div><!--/.row -->
+        </div><!-- /.container -->
+    </section>
+    <!-- End Footer Section -->
+
+
+    <!-- Start CCopyright Section -->
+    
+    <!-- End CCopyright Section -->
+
+
+
+    <!-- Sulfur JS File -->
+
+    
+    <script src="/static/asset/js/jquery-2.1.3.min.js"></script>
+    <script src="/static/asset/js/jquery-migrate-1.2.1.min.js"></script>
+    <script src="/static/asset/bootstrap/js/bootstrap.min.js"></script>
+    <script src="/static/asset/js/owl.carousel.min.js"></script>
+    <script src="/static/asset/js/jquery.appear.js"></script>
+    <script src="/static/asset/js/jquery.fitvids.js"></script>
+    <script src="/static/asset/js/jquery.nicescroll.min.js"></script>
+    <script src="/static/asset/js/lightbox.min.js"></script>
+    <script src="/static/asset/js/count-to.js"></script>
+    <script src="/static/asset/js/styleswitcher.js"></script>
+
+    <script src="/static/asset/js/map.js"></script>
+    <script src="/static/http://maps.googleapis.com/maps/api/js?sensor=false"></script>
+    <script src="/static/asset/js/script.js"></script>
+
+
+</body>
+
+</html>

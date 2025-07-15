@@ -1,0 +1,97 @@
+{% extends 'admin/admin_home.html' %}
+{% block content %}
+
+
+<!-- Start Header Section -->
+<div class="page-header">
+    <div class="overlay">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <h1>Edit Hospital</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Header Section -->
+
+
+
+
+
+
+
+
+<!-- Start Contact Us Section -->
+<section id="contact" class="contact">
+<div class="container">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="section-title text-center wow fadeInDown" data-wow-duration="2s" data-wow-delay="50ms">
+                <h2>Hospital </h2>
+                <!-- <p>Duis aute irure dolor in reprehenderit in voluptate</p> -->
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-lg-12">
+            <form name="sentMessage" action = "/admin_edit_hospital/" method='post' id="contactForm" novalidate>
+                {% csrf_token %}
+                {% for i in data %}
+
+                <input type="hidden" name="id" value="{{i.id}}">
+
+                <div class="row">
+                    <div class="col-md-6 wow fadeInLeft" data-wow-duration="2s" data-wow-delay="600ms">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Hospital Name *" name="name" id="name" required data-validation-required-message="Please enter your name." value="{{i.name}}">
+                            <p class="help-block text-danger"></p>
+                        </div>
+        
+                        <div class="form-group">
+                            <input type="tel" class="form-control" placeholder="Contact Number *"  name="phn" id="phone" required data-validation-required-message="Please enter your phone number."  value="{{i.phn}}">
+                            <p class="help-block text-danger"></p>
+                        </div>
+        
+
+                
+
+                        <div class="form-group">
+                            <input type="address" class="form-control" placeholder="Address *" name="adrs" id="name" required data-validation-required-message="Please enter your name."  value="{{i.adrs}}">
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        <div class="form-group">
+                            <input type="address" class="form-control" placeholder="pincode *" name="pincode" id="name" required data-validation-required-message="Please enter your name."  value="{{i.pincode}}">
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="hours *" name="hours" id="name" required data-validation-required-message="Please enter your name."  value="{{i.hours}}">
+                            <p class="help-block text-danger"></p>
+                        </div>
+
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Description *" name="description" id="report" required data-validation-required-message="Please enter your report.">{{i.description}}</textarea>
+                            <p class="help-block text-danger"></p>
+                        </div>
+                        
+                        
+
+
+
+                    </div>
+                  
+                    <div class="clearfix"></div>
+                    <div class="col-lg-12 text-center wow zoomIn" data-wow-duration="1s" data-wow-delay="600ms">
+                        <div id="success"></div>
+                        <button type="submit" class="btn btn-primary">Submit</button>
+                    </div>
+                </div>
+                {% endfor %}
+            </form>
+        </div>
+    </div>
+</div>
+
+</section>
+{% endblock %}

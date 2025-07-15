@@ -1,0 +1,65 @@
+{% extends 'user/user_home.html' %}
+{% block content %}
+
+
+<!-- Start Header Section -->
+<div class="page-header">
+    <div class="overlay">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12">
+                    <h1>Search</h1>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Header Section -->
+
+
+
+
+
+
+
+
+<!-- Start Contact Us Section -->
+<section id="contact" class="contact">
+<div class="container">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="section-title text-center wow fadeInDown" data-wow-duration="2s" data-wow-delay="50ms">
+                {% if msg %}
+                <h2>Not Found</h2>
+                {% else %}
+                <h2>Search</h2>
+                {% endif %}
+                <!-- <p>Duis aute irure dolor in reprehenderit in voluptate</p> -->
+            </div>
+        </div>
+    </div>
+   
+    <div class="call_text_main">
+        <div class="container">
+           <div class="call_taital">
+              <div class="call_text"><a href="#"><i class="" aria-hidden="true"></i><span class="padding_left_15"></span></a></div> 
+               <div class="call_text"><form action="/user_search_patient_condition/"  method="post" class="d-flex" role="search">
+                 {% csrf_token %}
+                 <input class="form-control me-2" name="case_number"  type="search" placeholder="Enter Case Number " aria-label="Search">
+                 <button class="btn btn-outline-success" type="submit">Search</button>
+               
+               </form>
+    
+                
+              </div>
+           </div>
+        </div>
+     </div> 
+
+
+
+    </div>
+</div>
+
+</section>
+{% endblock %}
