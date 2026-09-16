@@ -45,9 +45,12 @@
                                                             <th>E-mail      </th>
                                                            
                                                             <th>Phone</th>
-                                                            
+                                                            <th>Incident Date</th>
+                                                            <th> Description </th>
                                                              <th>Incident Location</th>
-                                                             <th></th>
+                                                             <th>AI Classification</th>
+                                                             <!-- <th>AI Confidence</th> -->
+                                                             <th>Action</th>
                                                         </tr>
                                                     </thead>
                                                     <tbody>
@@ -61,8 +64,11 @@
                                                             <td>{{x.user_id.email}}</td>
                                                            
                                                             <td>{{x.user_id.phn}}</td>
-                                                           
+                                                            <td>{{x.incident_date}}</td>
+                                                            <td>{{x.incident_description}}</td>
                                                             <td>{{x.plc}}</td>
+                                                            <td><strong>{{ x.ai_category|default:"Other" }}</strong></td>
+                                                            <!-- <td>{{ x.ai_confidence|floatformat:2 }}%</td> -->
                                                             <td><a href="/police_verify_incident/?id={{x.id}}" class="btn btn-primary w-55 py-6">  Verify  </a></td>
                                                            
                                                         </tr>

@@ -50,6 +50,8 @@
                                                              <th>Incident Date</th>
                                                              <th>Incident Time</th>
                                                              <th>Case Number</th>
+                                                            <th>AI Classification</th>
+                                                            <!-- <th>AI Confidence</th> -->
                                                           
                                                         </tr>
                                                     </thead>
@@ -69,6 +71,8 @@
                                                             <td>{{x.incident_id.date}}</td>
                                                             <td>{{x.incident_id.time}}</td>
                                                             <td>{{x.incident_id.case_id}}</td>
+                                                            <td><strong>{{ x.incident_id.ai_category|default:"Other" }}</strong></td>
+                                                            <!-- <td>{{ x.incident_id.ai_confidence|floatformat:2 }}%</td> -->
                                                             <!-- <td><a href="/police_verify_incident/?id={{x.id}}" class="btn btn-primary w-55 py-6">  Verify  </a></td> -->
                                                            
                                                         </tr>

@@ -183,6 +183,15 @@
 
     </header>
     {% block content %}
+{% if ai_category %}
+<div class="container" style="margin-top:20px;">
+    <div class="alert alert-success">
+        <strong>AI Incident Classification:</strong> {{ ai_category }}
+        &nbsp; | &nbsp; Confidence: {{ ai_confidence }}%
+    </div>
+</div>
+{% endif %}
+
 
     <!-- Start Header Section -->
      <!-- Start Header Section -->

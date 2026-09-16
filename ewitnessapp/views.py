@@ -1,5 +1,6 @@
 from django.shortcuts import render,redirect
 from . models import *
+from .ai_utils import predict_incident
 from django.http import HttpResponse, HttpResponseRedirect
 import uuid
 # Create your views here.
@@ -25,18 +26,30 @@ def user_register(request):
 
 
 def police_register(request):
-    if request.method=='POST':
-        name=request.POST.get('name')
-        uname=request.POST.get('uname')
-        email=request.POST.get('email')
-        pswd=request.POST.get('pswd')
-        adrs=request.POST.get('adrs')
-        phn=request.POST.get('phn')
-        tbl_register(name=name,uname=uname,email=email,pswd=pswd,adrs=adrs,phn=phn,utype='police',status = 'pending').save()
-        return render(request,'index.html')
-    else:
-        return render(request,'police_register.html')
 
+    if request.method == 'POST':
+
+        name = request.POST.get('name')
+        uname = request.POST.get('uname')
+        email = request.POST.get('email')
+        pswd = request.POST.get('pswd')
+        adrs = request.POST.get('adrs')
+        phn = request.POST.get('phn')
+
+        tbl_register.objects.create(
+            name=name,
+            uname=uname,
+            email=email,
+            pswd=pswd,
+            adrs=adrs,
+            phn=phn,
+            utype='police',
+            status='pending'
+        )
+
+        return render(request, 'index.html')
+
+    return render(request, 'police_register.html')
 
 
 def login(request):
@@ -89,26 +102,57 @@ def admin_home(request):
 
 
 def admin_view_police(request):
-    data = tbl_register.objects.all().filter(utype='police',status='pending')
-    return render(request,'admin/admin_view_police.html',{'data':data})
 
+    pending = tbl_register.objects.filter(
+        utype='police',
+        status='pending'
+    )
+
+    approved = tbl_register.objects.filter(
+        utype='police',
+        status='approved'
+    )
+
+    rejected = tbl_register.objects.filter(
+        utype='police',
+        status='rejected'
+    )
+
+    return render(
+        request,
+        'admin/admin_view_police.html',
+        {
+            'pending': pending,
+            'approved': approved,
+            'rejected': rejected,
+        }
+    )
+
+
+def admin_approve_police(request):
+    id = request.GET.get('id')
+
+    tbl_register.objects.filter(
+        id=id,
+        utype='police'
+    ).update(status='approved')
+
+    return redirect('/admin_view_police/')
+
+
+def admin_reject_police(request):
+    id = request.GET.get('id')
+
+    tbl_register.objects.filter(
+        id=id,
+        utype='police'
+    ).update(status='rejected')
+
+    return redirect('/admin_view_police/')
 
 def admin_view_user(request):
     data = tbl_register.objects.all().filter(utype='user',status='pending')
     return render(request,'admin/admin_view_user.html',{'data':data})
-
-
-def admin_approve_police(request):
-    id=request.GET['id']
-    tbl_register.objects.all().filter(id=id).update(status='approved')
-    return render(request,'admin/admin_view_police.html')
-
-
-def admin_reject_police(request):
-    id=request.GET['id']
-    tbl_register.objects.all().filter(id=id).update(status='rejected')
-    return render(request,'admin/admin_view_police.html')
-
 
 
 def admin_add_hospital(request):
@@ -260,9 +304,34 @@ def user_add_incident(request):
         time=request.POST.get('time')
         incidentimage=request.FILES.get('incidentimage')
         incidentvideo=request.FILES.get('incidentvideo')
+        description=request.POST.get('description', '').strip()
         instance=tbl_register.objects.get(id=id)
-        tbl_incident(user_id=instance,location=location,date=date,time=time,plc=plc,incidentvideo=incidentvideo,incidentimage=incidentimage,status='pending',incident_status='pending').save()
-        return render (request,'user/user_home.html')
+
+        # AI Incident Classification
+        try:
+            ai_category, ai_confidence = predict_incident(description)
+        except Exception as exc:
+            print('AI incident classification error:', exc)
+            ai_category, ai_confidence = 'Other', 0.0
+
+        tbl_incident(
+            user_id=instance,
+            location=location,
+            date=date,
+            time=time,
+            plc=plc,
+            description=description,
+            ai_category=ai_category,
+            ai_confidence=ai_confidence,
+            incidentvideo=incidentvideo,
+            incidentimage=incidentimage,
+            status='pending',
+            incident_status='pending'
+        ).save()
+        return render(request, 'user/user_home.html', {
+            'ai_category': ai_category,
+            'ai_confidence': ai_confidence
+        })
     else:
         return render(request,'user/user_add_incident.html')
 
@@ -285,8 +354,21 @@ def user_view_case_status(request):
 
 
 def user_view_patient_condition(request):
+
     data = tbl_report.objects.all()
-    return render(request,'user/user_view_patient_condition.html',{'data':data})
+
+    for x in data:
+        print("================================")
+        print("CASE:", x.information_id.case_number)
+        print("REPORT:", x.report)
+        print("LENGTH:", len(x.report))
+        print("================================")
+
+    return render(
+        request,
+        'user/user_view_patient_condition.html',
+        {'data': data}
+    )
 
 
 
