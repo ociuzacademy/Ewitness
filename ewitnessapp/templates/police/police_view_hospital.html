@@ -1,82 +1,43 @@
 {% extends 'police/police_home.html' %}
+
+{% block title %}Hospitals{% endblock %}
+
+{% block header %}
+<div class="crumbs"><a href="/police_home/">Police</a><i class="fa fa-angle-right"></i>Hospitals</div>
+<div class="page-head-row">
+    <div>
+        <h1>Inform a hospital</h1>
+        <p>Choose the nearest suitable hospital and send it the incident details.</p>
+    </div>
+</div>
+{% endblock %}
+
 {% block content %}
-        <!-- Start Header Section -->
-        <div class="page-header">
-            <div class="overlay">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <h1>Hospital Details</h1>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Header Section -->
-        
-        
-        
-        
-        
-        <!-- Start Portfolio Section -->
-        <section id="portfolio" class="portfolio-section-1">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        
-                        <!-- Start Portfolio items -->
-                        <div class="container-fluid py-5">
-                            <div class="container">
-                                <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
-                                    <h1 class="text-primary mb-5"><span class="fw-light text-dark"></span></h1>
-                                </div>
-                                <div class="row g-25">
-                                    <div class="col-lg-30 wow fadeIn" data-wow-delay="0.1s">
-                                        <div class="wow fadeIn" data-wow-delay="0.3s">
-                                            <form action="" method="post">
-                                                {% csrf_token %}
-                                                <table class="table" border="1" style="color: black;">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Sl.No.</th>
-                                                            <th>Name       </th>
-                                                            <th>Address     </th>
-                                                            <th>Contact Number</th>
-                                                            <th>Pincode</th>
-                                                             <th>Hours</th>
-                                                             <th>Description</th>
-                                                             <th></th> 
-             
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        {% for x in data %}
-                                                        <tr>
-                                                            <td>{{forloop.counter}}</td>
-                                                            <td>{{x.name}}</td>
-                                                            <td>{{x.adrs}}</td>
-                                                            <td>{{x.phn}}</td>
-                                                            <td>{{x.pincode}}</td>
-                                                            <td>{{x.hours}}</td>
-                                                            <td>{{x.description}}</td>
-                                                            <td><a href="/police_inform_hospital/?id={{x.id}}" class="btn btn-primary w-55 py-6">Inform</a></td>
-                                                            
-                                                            <p>Incident ID: {{ id }}</p>
-                                                        </tr>
-                                                        {% endfor %}
-                                                    </tbody>
-                                                </table>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- End Portfolio Section -->
-
+<div class="card">
+    <div class="card-head">
+        <h2>Registered hospitals <span class="count">{{ data|length }}</span></h2>
+    </div>
+    <div class="table-wrap">
+        <table class="data">
+            <thead>
+                <tr><th>#</th><th>Hospital</th><th>Contact</th><th>Pincode</th><th>Hours</th><th>Description</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for x in data %}
+                <tr>
+                    <td class="num">{{ forloop.counter }}</td>
+                    <td class="wrap"><span style="color:var(--ink);font-weight:600">{{ x.name }}</span><span class="sub">{{ x.adrs }}</span></td>
+                    <td style="white-space:nowrap"><i class="fa fa-phone" style="color:var(--muted)"></i> {{ x.phn }}</td>
+                    <td><span class="code">{{ x.pincode }}</span></td>
+                    <td><span class="badge badge-blue badge-plain"><i class="fa fa-clock-o"></i> {{ x.hours }}</span></td>
+                    <td class="wrap">{{ x.description|truncatechars:120 }}</td>
+                    <td class="actions"><a href="/police_inform_hospital/?id={{ x.id }}" class="btn btn-primary"><i class="fa fa-paper-plane"></i> Inform</a></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="empty"><i class="fa fa-hospital-o"></i><b>No hospitals registered</b>Ask the admin to add hospitals.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}

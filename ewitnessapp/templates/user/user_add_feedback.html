@@ -1,73 +1,39 @@
 {% extends 'user/user_home.html' %}
+
+{% block title %}Feedback{% endblock %}
+
+{% block header %}
+<div class="crumbs"><a href="/user_home/">Home</a><i class="fa fa-angle-right"></i><a href="/user_view_case_status/">Case status</a><i class="fa fa-angle-right"></i>Feedback</div>
+<div class="page-head-row">
+    <div>
+        <h1>Share your feedback</h1>
+        <p>Tell us how the police handled your case. Your feedback helps improve the service.</p>
+    </div>
+</div>
+{% endblock %}
+
 {% block content %}
+<form class="card form-card" action="/user_add_feedback/" method="post">
+    {% csrf_token %}
+    <input type="hidden" name="police_id" value="{{ data.id }}">
 
-
-<!-- Start Header Section -->
-<div class="page-header">
-    <div class="overlay">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <h1>Feedback</h1>
-                </div>
-            </div>
+    <div class="profile-hero">
+        <div class="avatar" style="background:var(--blue-soft);color:var(--blue)"><i class="fa fa-shield"></i></div>
+        <div>
+            <span class="sub">Feedback for</span>
+            <h2>{{ data.name }}</h2>
+            <span class="sub">{{ data.adrs }}</span>
         </div>
     </div>
-</div>
-<!-- End Header Section -->
-
-
-
-
-
-
-
-
-<!-- Start Contact Us Section -->
-<section id="contact" class="contact">
-<div class="container">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="section-title text-center wow fadeInDown" data-wow-duration="2s" data-wow-delay="50ms">
-                <h2>FeedBack</h2>
-                <!-- <p>Duis aute irure dolor in reprehenderit in voluptate</p> -->
-            </div>
+    <div class="card-body">
+        <div class="field">
+            <label for="report">Your feedback <span class="req">*</span></label>
+            <textarea id="report" name="report" placeholder="How quickly did they respond? Were you kept informed?" required></textarea>
         </div>
     </div>
-    <div class="row">
-        <div class="col-lg-12">
-        
-            <form name="sentMessage" action = "/user_add_feedback/" method='post' id="contactForm" novalidate>
-                {% csrf_token %}
-              
-                <div class="row">
-                   
-                    <div class="col-md-6 wow fadeInLeft" data-wow-duration="2s" data-wow-delay="600ms">
-                        <div class="form-group"></div>
-                        <!-- <input type="hidden" name="incident_id" value="{{ i.id }}"> -->
-                        <input type="hidden" name="police_id" value="{{data.id}}">
-
-                    </div>
-           
-
-                        <div class="form-group">
-                            <textarea class="form-control" placeholder="Feedback *" name="report" id="report" required data-validation-required-message="Please enter your report."></textarea>
-                            <p class="help-block text-danger"></p>
-                        </div>
-                       
-                        
-                    </div>
-                  
-                    <div class="clearfix"></div>
-                    <div class="col-lg-12 text-center wow zoomIn" data-wow-duration="1s" data-wow-delay="600ms">
-                        <div id="success"></div>
-                        <button type="submit" class="btn btn-primary">Send</button>
-                    </div>
-                </div>
-            </form>
-        </div>
+    <div class="form-actions">
+        <a class="btn btn-outline" href="/user_view_case_status/">Cancel</a>
+        <button type="submit" class="btn btn-primary"><i class="fa fa-paper-plane"></i> Send feedback</button>
     </div>
-</div>
-
-</section>
+</form>
 {% endblock %}

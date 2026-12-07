@@ -1,84 +1,92 @@
 {% extends 'index.html' %}
-{% block content%}
+{% block content %}
 
-        
-        <!-- Start Header Section -->
-        <div class="page-header">
-            <div class="overlay">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <h1>Registration</h1>
-                        </div>
-                    </div>
+<section class="ew-auth">
+    <div class="ew-container">
+        <div class="ew-auth-shell">
+
+            <aside class="ew-auth-side">
+                <span class="ew-eyebrow"><span class="dot"></span> Citizen account</span>
+                <h2>Be the witness who gets help there faster</h2>
+                <p>Create a free account to report incidents with photo and video evidence and follow them until they're resolved.</p>
+                <ul class="ew-auth-points">
+                    <li><div class="ico"><i class="fa fa-camera"></i></div><div><b>Report in seconds</b><span>Upload media, location and a short description</span></div></li>
+                    <li><div class="ico"><i class="fa fa-magic"></i></div><div><b>AI classification</b><span>Your report is categorised automatically</span></div></li>
+                    <li><div class="ico"><i class="fa fa-bell-o"></i></div><div><b>Stay informed</b><span>Track the case status and patient condition</span></div></li>
+                </ul>
+                <div class="foot-note"><i class="fa fa-exclamation-triangle"></i>False reports may be subject to legal action.</div>
+            </aside>
+
+            <div class="ew-auth-main">
+                <div class="ew-tabs" role="tablist">
+                    <a class="active" href="/user_register/" role="tab" aria-selected="true"><i class="fa fa-user"></i> Citizen</a>
+                    <a href="/police_register/" role="tab" aria-selected="false"><i class="fa fa-shield"></i> Police station</a>
                 </div>
-            </div>
-        </div>
-        <!-- End Header Section -->
-        
-        
-        
-        
-        
-        
 
-        
-        <!-- Start Contact Us Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="section-title text-center wow fadeInDown" data-wow-duration="2s" data-wow-delay="50ms">
-                        <h2>Registration</h2>
-                        <!-- <p>User Registeration</p> -->
-                    </div>
+                {% if registered %}
+                <div class="ew-alert ew-alert-success" role="status">
+                    <i class="fa fa-check-circle"></i>
+                    <div><b>Your account has been created.</b>You can now sign in and report incidents.</div>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-12">
-                    <form name="sentMessage" action = "/user_register/" method='post' id="contactForm" novalidate>
-                        {% csrf_token %}
-                        <div class="row">
-                            <div class="col-md-6 wow fadeInLeft" data-wow-duration="2s" data-wow-delay="600ms">
-                                <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="Your Name *" name="name" id="name" required data-validation-required-message="Please enter your name.">
-                                    <p class="help-block text-danger"></p>
-                                </div>
-                                <div class="form-group">
-                                    <input type="email" class="form-control" placeholder="Your Email *" name = "email" id="email" required data-validation-required-message="Please enter your email address.">
-                                    <p class="help-block text-danger"></p>
-                                </div>
-                                <div class="form-group">
-                                    <input type="tel" class="form-control" placeholder="Your Phone *"  name="phn" id="phone" required data-validation-required-message="Please enter your phone number.">
-                                    <p class="help-block text-danger"></p>
-                                </div>
-                                <div class="form-group">
-                                    <input type="password" class="form-control" placeholder="Password *" name="pswd" id="name" required data-validation-required-message="Please enter your name.">
-                                    <p class="help-block text-danger"></p>
-                                </div>
+                <a class="ew-btn ew-btn-primary ew-submit" href="/login/"><i class="fa fa-sign-in"></i> Go to sign in</a>
+                {% else %}
 
-                                <div class="form-group">
-                                    <input type="username" class="form-control" placeholder="User Name *" name="uname" id="name" required data-validation-required-message="Please enter your name.">
-                                    <p class="help-block text-danger"></p>
-                                </div>
+                <h1>Create your account</h1>
+                <p class="lead-sm">It only takes a minute.</p>
 
-                                <div class="form-group">
-                                    <textarea class="form-control" placeholder="Address *" name="adrs" id="name" required data-validation-required-message="Please enter your address."></textarea>
-                                    <p class="help-block text-danger"></p>
-                                </div>
-                                
-                            </div>
-                          
-                            <div class="clearfix"></div>
-                            <div class="col-lg-12 text-center wow zoomIn" data-wow-duration="1s" data-wow-delay="600ms">
-                                <div id="success"></div>
-                                <button type="submit" class="btn btn-primary">Register</button>
+                <form action="/user_register/" method="post">
+                    {% csrf_token %}
+                    <div class="ew-form">
+                        <div class="ew-field">
+                            <label for="name">Full name <span class="req">*</span></label>
+                            <div class="ew-input"><i class="fa fa-user-o lead-ico"></i>
+                                <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required>
                             </div>
                         </div>
-                    </form>
-                </div>
+                        <div class="ew-field">
+                            <label for="uname">Username <span class="req">*</span></label>
+                            <div class="ew-input"><i class="fa fa-at lead-ico"></i>
+                                <input type="text" id="uname" name="uname" placeholder="Choose a username" autocomplete="username" required>
+                            </div>
+                        </div>
+                        <div class="ew-field">
+                            <label for="email">Email <span class="req">*</span></label>
+                            <div class="ew-input"><i class="fa fa-envelope-o lead-ico"></i>
+                                <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                            </div>
+                        </div>
+                        <div class="ew-field">
+                            <label for="phn">Phone <span class="req">*</span></label>
+                            <div class="ew-input"><i class="fa fa-phone lead-ico"></i>
+                                <input type="tel" id="phn" name="phn" placeholder="Mobile number" autocomplete="tel" required>
+                            </div>
+                        </div>
+                        <div class="ew-field full">
+                            <label for="adrs">Address <span class="req">*</span></label>
+                            <div class="ew-input ta"><i class="fa fa-map-marker lead-ico"></i>
+                                <textarea id="adrs" name="adrs" placeholder="House, street, city" autocomplete="street-address" required></textarea>
+                            </div>
+                        </div>
+                        <div class="ew-field full">
+                            <label for="pswd">Password <span class="req">*</span></label>
+                            <div class="ew-input"><i class="fa fa-lock lead-ico"></i>
+                                <input type="password" id="pswd" name="pswd" placeholder="Create a password" autocomplete="new-password" minlength="6" required>
+                                <button type="button" class="ew-eye" onclick="ewTogglePw(this)" aria-label="Show password"><i class="fa fa-eye"></i></button>
+                            </div>
+                            <div class="hint">At least 6 characters.</div>
+                        </div>
+                        <div class="full">
+                            <button type="submit" class="ew-btn ew-btn-primary ew-submit"><i class="fa fa-user-plus"></i> Create account</button>
+                        </div>
+                    </div>
+                </form>
+                {% endif %}
+
+                <p class="ew-switch">Already have an account? <a href="/login/">Sign in</a></p>
             </div>
+
         </div>
-        
-    </section>
-    {% endblock %}
+    </div>
+</section>
+
+{% endblock %}

@@ -1,423 +1,189 @@
 <!doctype html>
-<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
-<!--[if (gte IE 9)|!(IE)]><html lang="en" class="no-js"> <![endif]-->
 <html lang="en">
 
 <head>
-
-    <!-- Basic -->
-    <title>E-Witness | Home</title>
-
-    <!-- Define Charset -->
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Home{% endblock %} | E-Witness</title>
 
-    <!-- Responsive Metatag -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-
-    <!-- Page Description and Author -->
-    <meta name="description" content="Sulfur - Responsive HTML5 Template">
-    <meta name="author" content="Shahriyar Ahmed">
-
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        /* Add some basic styles to make the dropdown look good */
-        ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        li {
-            display: inline-block;
-            margin-right: 10px;
-        }
-
-        a {
-            text-decoration: none;
-            color: black;
-            padding: 8px 12px;
-            display: block;
-            position: relative;
-        }
-
-        /* Style the dropdown menu */
-        .dropdown {
-            position: relative;
-            display: inline-block;
-        }
-
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            background-color: #f9f9f9;
-            min-width: 160px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-            z-index: 1;
-        }
-
-        .dropdown:hover .dropdown-content {
-            display: block;
-        }
-    </style>
-    <!-- Bootstrap CSS  -->
-    <link rel="stylesheet" href="/static/asset/bootstrap/css/bootstrap.min.css" type="text/css">
-
-    <!-- Font Awesome CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/asset/font-awesome/css/font-awesome.min.css" type="text/css">
-
-    <!-- Owl Carousel CSS -->
-    <link rel="stylesheet" href="/static/asset/css/owl.carousel.css" type="text/css">
-    <link rel="stylesheet" href="/static/asset/css/owl.theme.css" type="text/css">
-    <link rel="stylesheet" href="/static/asset/css/owl.transitions.css" type="text/css">
-
-    <!-- Css3 Transitions Styles  -->
-    <link rel="stylesheet" type="text/css" href="/static/asset/css/animate.css">
-
-    <!-- Lightbox CSS -->
-    <link rel="stylesheet" type="text/css" href="/static/asset/css/lightbox.css">
-
-    <!-- Sulfur CSS Styles  -->
-    <link rel="stylesheet" type="text/css" href="/static/asset/css/style.css">
-
-    <!-- Responsive CSS Style -->
-    <link rel="stylesheet" type="text/css" href="/static/asset/css/responsive.css">
-
-
-    <script src="/static/asset/js/modernizrr.js"></script>
-
-
+    <link rel="stylesheet" href="/static/asset/css/panel.css" type="text/css">
+    {% block extra_head %}{% endblock %}
 </head>
 
 <body>
 
-    <header class="clearfix">
+    {% with p=request.path %}
+    <header class="topbar">
+        <div class="container">
+            <a class="logo" href="/user_home/">
+                <span class="logo-mark"><i class="fa fa-eye"></i></span>
+                E-<span>Witness</span>
+            </a>
 
-        <!-- Start Top Bar -->
-       <!-- .container -->
-        <!-- End Top Bar -->
-        <style>
-            /* Add a background image to the navbar */
-            .navbar-top {
-                background-image: url('/static/images/banner.jpg');
-                background-size: cover; /* Adjust this property as needed */
-                background-repeat: no-repeat;
-                background-position: center center;
-                color: #161515; /* Adjust the text color for better visibility on the background */
-            }
-        </style>
-        <!-- Start  Logo & Naviagtion  -->
+            <button class="burger" type="button" aria-label="Toggle menu"
+                onclick="document.getElementById('userNav').classList.toggle('open')">
+                <i class="fa fa-bars"></i>
+            </button>
 
-        <div class="navbar navbar-default navbar-top">
-            <div class="container">
-                <div class="navbar-header">
-                    <!-- Stat Toggle Nav Link For Mobiles -->
-                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                        <i class="fa fa-bars"></i>
+            <ul class="nav" id="userNav">
+                <li><a class="nav-link {% if p == '/user_home/' %}active{% endif %}" href="/user_home/"><i class="fa fa-home"></i> Home</a></li>
+                <li class="has-menu">
+                    <button class="nav-link {% if p == '/user_view_case_status/' or p == '/user_view_verified_details/' or p == '/user_add_feedback/' %}active{% endif %}" type="button">
+                        <i class="fa fa-folder-open"></i> My cases <i class="fa fa-angle-down"></i>
                     </button>
-                    <!-- End Toggle Nav Link For Mobiles -->
-                    <a class="navbar-brand" href="#">E-Witness</a>
-                </div>
-                <div class="navbar-collapse collapse">
-
-                    <!-- Start Navigation List -->
-                    <ul class="nav navbar-nav navbar-right">
-                        <li>
-                            <a class="" href="/user_home/">Home</a>
-                        </li>
-                        <li>
-                            <a href="/user_profile/">Profile</a>
-                        </li>
-                        <li>
-                            <a href="/user_view_case_status/">Case Details</a>
-                        </li>
-
-                        <!-- <li>
-                            <a href="/user_register/">User Register</a>
-                        </li>
-                        <li>
-                            <a href="/police_register/">Police Register</a>
-                        </li> -->
-                        <li class="nav-item dropdown"
-                         style="visibility: visible !important;opacity: 1 !important;position: relative !important;width: auto  !important;">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                Incident
-                            </a>
-                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <a class="dropdown-item" href="/user_add_incident/">Upload</a>
-                                <a class="dropdown-item" href="/user_view_verified_details/">Further Details </a>
-                                <a class="dropdown-item" href="/user_search_patient_condition/">Patient's  Condtition</a>
-                            </div>
-                        </li>
-                      
-
-                        <!-- <ul>
-                                <li class="dropdown">
-                                    <a href="#">Registration</a>
-                                    <div class="dropdown-content">
-                                        <a href="/user_register/">User Register</a>
-                                        <a href="/police_register/">Police Register</a>
-                                    </div>
-                                </li>
-                            </ul> -->
-
-                        <!-- <li>
-                                <a href="/login/">Login</a>
-                                <ul class="dropdown">
-                                    <li>
-                                        <a href="blog-item.html">Item Page</a>
-                                    </li>
-                                </ul>
-                            </li> -->
-                        <li><a href="/logout/">logout</a>
-                        </li>
-                    </ul>
-                    <!-- End Navigation List -->
-                </div>
-            </div>
+                    <div class="menu">
+                        <a class="{% if p == '/user_view_case_status/' or p == '/user_add_feedback/' %}active{% endif %}" href="/user_view_case_status/"><i class="fa fa-tasks"></i> Case status</a>
+                        <a class="{% if p == '/user_view_verified_details/' %}active{% endif %}" href="/user_view_verified_details/"><i class="fa fa-check-circle"></i> Verified incidents</a>
+                    </div>
+                </li>
+                <li><a class="nav-link {% if p == '/user_search_patient_condition/' or p == '/user_view_patient_condition/' %}active{% endif %}" href="/user_search_patient_condition/"><i class="fa fa-heartbeat"></i> Patient condition</a></li>
+                <li><a class="nav-link {% if p == '/user_profile/' or p == '/user_edit_profile/' %}active{% endif %}" href="/user_profile/"><i class="fa fa-user"></i> Profile</a></li>
+                <li><a class="nav-link nav-logout" href="/logout/"><i class="fa fa-sign-out"></i> Logout</a></li>
+                <li style="margin-left:8px"><a class="btn btn-primary" href="/user_add_incident/"><i class="fa fa-camera"></i> Report incident</a></li>
+            </ul>
         </div>
-        <!-- End Header Logo & Naviagtion -->
-
     </header>
-    {% block content %}
-{% if ai_category %}
-<div class="container" style="margin-top:20px;">
-    <div class="alert alert-success">
-        <strong>AI Incident Classification:</strong> {{ ai_category }}
-        &nbsp; | &nbsp; Confidence: {{ ai_confidence }}%
-    </div>
-</div>
-{% endif %}
+    {% endwith %}
 
-
-    <!-- Start Header Section -->
-     <!-- Start Header Section -->
-     <div class="banner">
-        <div class="overlay">
-            <div class="container">
-                <div class="intro-text">
-                    <h1>Welcome To The <span>E-Witness</span></h1>
-                    <p>Upload your incident with the <br> power of a digital media platform</p>
-                   
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- End Header Section -->
-
-
-    <!-- Start About Us Section -->
-    <section id="about-section" class="about-section">
+    <section class="page-head">
         <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="section-title text-center wow fadeInDown" data-wow-duration="2s" data-wow-delay="50ms">
-                        <h2>About Us</h2>
-                    </div>
+            {% block header %}
+            <div class="crumbs">Home</div>
+            <div class="page-head-row">
+                <div>
+                    <h1>Welcome back{% if user_name %}, {{ user_name }}{% endif %}</h1>
+                    <p>Report an incident or follow up on the cases you've reported.</p>
                 </div>
+                <a class="btn btn-light" href="/user_add_incident/"><i class="fa fa-camera"></i> Report a new incident</a>
             </div>
-            <div class="row">
-                <div class="col-md-5">
-                    <div class="about-img">
-                        <img src="/static/asset/images/corporate1.jpg" class="img-responsive" alt="About images">
-                        <div class="head-text">
-                            <p></p>
-                            <span></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-7">
-                    <div class="about-text">
-                        <p>A particular case is a particular situation or incident, especially one that you are using as an individual example or instance of something.</p>
-                    </div>
-
-                   
-
-                </div>
-
-
-
-            </div>
+            {% endblock %}
         </div>
     </section>
 
-
-    <!-- Start Call to Action Section -->
-   
-    <!-- End Call to Action Section -->
-
-
-
-
-    <!-- Start Team Member Section -->
-   
-    <!-- End Team Member Section -->
-
-
-    <!-- Start Portfolio Section -->
-   
-    <!-- End Portfolio Section -->
-
-
-    <!-- Start Service Section -->
-   
-    <!-- Start Service Section -->
-
-
-
-    <!-- Start Testimonial Section -->
-   
-    <!-- End Testimonial Section -->
-
-
-    <!-- Start Client Section -->
-    
-    <!-- End Client Section -->
-    {% endblock %}
-
-
-    <!-- Start Footer Section -->
-    <section id="footer-section" class="footer-section">
+    <main>
         <div class="container">
-            <div class="row">
-                <div class="col-md-3">
-                    <div class="section-heading-2">
-                        <h3 class="section-title">
-                            <span>Office Address</span>
-                        </h3>
+            {% block content %}
+
+            {% if ai_category %}
+            <div class="alert alert-success">
+                <i class="fa fa-check-circle"></i>
+                <div>
+                    <b>Your incident has been reported.</b>
+                    Our AI classified it as <span class="badge badge-red badge-plain"><i class="fa fa-magic"></i> {{ ai_category }}</span>
+                    with {{ ai_confidence|floatformat:1 }}% confidence. The police will review it shortly.
+                </div>
+            </div>
+            {% endif %}
+
+            {% if feedback_sent %}
+            <div class="alert alert-success">
+                <i class="fa fa-check-circle"></i>
+                <div><b>Thank you for your feedback.</b>It has been shared with the E-Witness team.</div>
+            </div>
+            {% endif %}
+
+            <div class="stats">
+                <a class="card stat" href="#recent">
+                    <div class="stat-ico ico-red"><i class="fa fa-camera"></i></div>
+                    <div>
+                        <div class="stat-label">Incidents reported</div>
+                        <div class="stat-value">{{ incident_count|default:0 }}</div>
+                        <div class="stat-note">{{ pending_count|default:0 }} awaiting review</div>
                     </div>
-
-                    <div class="footer-address">
-                        <ul>
-                            <li class="footer-contact"><i class="fa fa-home"></i>123, Second Street name, Address</li>
-                            <li class="footer-contact"><i class="fa fa-envelope"></i><a href="#">info@domain.com</a>
-                            </li>
-                            <li class="footer-contact"><i class="fa fa-phone"></i>+1 (123) 456-7890</li>
-                            <li class="footer-contact"><i class="fa fa-globe"></i><a href="#"
-                                    target="_blank">www.domain.com</a></li>
-                        </ul>
+                </a>
+                <a class="card stat" href="/user_view_verified_details/">
+                    <div class="stat-ico ico-blue"><i class="fa fa-check-circle"></i></div>
+                    <div>
+                        <div class="stat-label">Verified by police</div>
+                        <div class="stat-value">{{ verified_count|default:0 }}</div>
+                        <div class="stat-note">Case number assigned</div>
                     </div>
-                </div><!--/.col-md-3 -->
-
-
-                <div class="col-md-3">
-                    <div class="section-heading-2">
-                        <h3 class="section-title">
-                            <span></span>
-                        </h3>
+                </a>
+                <a class="card stat" href="/user_view_case_status/">
+                    <div class="stat-ico ico-amber"><i class="fa fa-folder-open"></i></div>
+                    <div>
+                        <div class="stat-label">Active cases</div>
+                        <div class="stat-value">{{ active_cases|default:0 }}</div>
+                        <div class="stat-note">Being handled by police</div>
                     </div>
+                </a>
+                <a class="card stat" href="/user_view_case_status/">
+                    <div class="stat-ico ico-green"><i class="fa fa-flag-checkered"></i></div>
+                    <div>
+                        <div class="stat-label">Closed cases</div>
+                        <div class="stat-value">{{ closed_cases|default:0 }}</div>
+                        <div class="stat-note">You can leave feedback</div>
+                    </div>
+                </a>
+            </div>
 
-                    <div class="latest-tweet">
-                        <div class="media">
-                            <div class="media-left">
-                            </div>
-                            <div class="media-body">
-                                <h4 class="media-heading"></h4>
-                                <p></p>
-                            </div>
+            <div class="dash-grid">
+                <div class="card" id="recent">
+                    <div class="card-head">
+                        <div>
+                            <h2>Your recent reports</h2>
+                            <p>The latest incidents you've reported</p>
                         </div>
+                        <a class="btn btn-outline" href="/user_add_incident/"><i class="fa fa-plus"></i> New report</a>
                     </div>
-                </div><!--/.col-md-3 -->
-
-                <div class="col-md-3">
-                    <div class="section-heading-2">
-                        <h3 class="section-title">
-                            <span></span>
-                        </h3>
-                    </div>
-                    <div class="subscription">
-                        <p></p>
-                        <div class="form-group">
-                           
-                        </div>
+                    <div class="table-wrap">
+                        <table class="data">
+                            <thead>
+                                <tr><th>Location</th><th>Date</th><th>Type</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                {% for x in recent %}
+                                <tr>
+                                    <td class="wrap"><span style="color:var(--ink);font-weight:600">{{ x.plc|default:"—" }}</span><span class="sub">{{ x.description|truncatechars:60 }}</span></td>
+                                    <td style="white-space:nowrap">{{ x.date }}<span class="sub">{{ x.time }}</span></td>
+                                    <td><span class="badge badge-red badge-plain">{{ x.ai_category|default:"Other" }}</span></td>
+                                    <td>
+                                        {% if x.status|lower == 'verified' %}
+                                        <span class="badge badge-green">Verified</span>
+                                        {% else %}
+                                        <span class="badge badge-amber">{{ x.status|default:"Pending"|capfirst }}</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr><td colspan="4" class="empty"><i class="fa fa-camera"></i><b>No reports yet</b><a href="/user_add_incident/">Report your first incident</a></td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
-                <div class="col-md-3">
-                    <div class="section-heading-2">
-                        <h3 class="section-title">
-                            <span>FLICKR STREAM</span>
-                        </h3>
+                <div class="card">
+                    <div class="card-head">
+                        <div>
+                            <h2>Quick actions</h2>
+                            <p>What would you like to do?</p>
+                        </div>
                     </div>
-
-                    <div class="flickr-widget">
-                        <ul class="flickr-list">
-                            <li>
-                                <a href="/static/asset/images/portfolio/img1.jpg" data-lightbox="picture-1">
-                                    <img src="/static/asset/images/portfolio/img1.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/static/asset/images/portfolio/img2.jpg" data-lightbox="picture-2">
-                                    <img src="/static/asset/images/portfolio/img2.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/static/asset/images/portfolio/img3.jpg" data-lightbox="picture-3">
-                                    <img src="/static/asset/images/portfolio/img3.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/static/asset/images/portfolio/img4.jpg" data-lightbox="picture-4">
-                                    <img src="/static/asset/images/portfolio/img4.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/static/asset/images/portfolio/img5.jpg" data-lightbox="picture-5">
-                                    <img src="/static/asset/images/portfolio/img5.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/static/asset/images/portfolio/img6.jpg" data-lightbox="picture-6">
-                                    <img src="/static/asset/images/portfolio/img6.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/static/asset/images/portfolio/img1.jpg" data-lightbox="picture-7">
-                                    <img src="/static/asset/images/portfolio/img1.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/static/asset/images/portfolio/img2.jpg" data-lightbox="picture-8">
-                                    <img src="/static/asset/images/portfolio/img2.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                        </ul>
+                    <div class="quick">
+                        <a href="/user_add_incident/"><i class="fa fa-camera"></i> Report incident</a>
+                        <a href="/user_view_case_status/"><i class="fa fa-tasks"></i> Case status</a>
+                        <a href="/user_search_patient_condition/"><i class="fa fa-heartbeat"></i> Patient condition</a>
+                        <a href="/user_profile/"><i class="fa fa-user"></i> My profile</a>
                     </div>
-                </div><!--/.col-md-3 -->
-            </div><!--/.row -->
-        </div><!-- /.container -->
-    </section>
-    <!-- End Footer Section -->
+                    <div style="padding:0 22px 22px">
+                        <div class="alert" style="margin:0;box-shadow:none;background:#fffbeb;border-color:#fde68a">
+                            <i class="fa fa-exclamation-triangle" style="color:var(--amber)"></i>
+                            <div style="font-size:13.5px">In a life-threatening emergency, call your local emergency number first.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
+            {% endblock %}
+        </div>
+    </main>
 
-    <!-- Start CCopyright Section -->
-    
-    <!-- End CCopyright Section -->
-
-
-
-    <!-- Sulfur JS File -->
-
-    
-    <script src="/static/asset/js/jquery-2.1.3.min.js"></script>
-    <script src="/static/asset/js/jquery-migrate-1.2.1.min.js"></script>
-    <script src="/static/asset/bootstrap/js/bootstrap.min.js"></script>
-    <script src="/static/asset/js/owl.carousel.min.js"></script>
-    <script src="/static/asset/js/jquery.appear.js"></script>
-    <script src="/static/asset/js/jquery.fitvids.js"></script>
-    <script src="/static/asset/js/jquery.nicescroll.min.js"></script>
-    <script src="/static/asset/js/lightbox.min.js"></script>
-    <script src="/static/asset/js/count-to.js"></script>
-    <script src="/static/asset/js/styleswitcher.js"></script>
-
-    <script src="/static/asset/js/map.js"></script>
-    <script src="/static/http://maps.googleapis.com/maps/api/js?sensor=false"></script>
-    <script src="/static/asset/js/script.js"></script>
-
+    <footer class="foot">&copy; <script>document.write(new Date().getFullYear())</script> E-Witness &middot; Report responsibly</footer>
 
 </body>
 

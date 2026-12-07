@@ -1,73 +1,48 @@
 {% extends 'police/police_home.html' %}
+
+{% block title %}File report{% endblock %}
+
+{% block header %}
+<div class="crumbs"><a href="/police_home/">Police</a><i class="fa fa-angle-right"></i><a href="/police_view_verified_details/">Verified incidents</a><i class="fa fa-angle-right"></i>File report</div>
+<div class="page-head-row">
+    <div>
+        <h1>File a report</h1>
+        <p>Describe the action taken. Filing a report opens an active case that the citizen can follow.</p>
+    </div>
+</div>
+{% endblock %}
+
 {% block content %}
+<form class="card form-card" action="/police_add_report/" method="post">
+    {% csrf_token %}
+    {% for i in data %}
+    <input type="hidden" name="incident_id" value="{{ i.id }}">
+    <input type="hidden" name="user_id" value="{{ i.user_id.id }}">
 
-
-<!-- Start Header Section -->
-<div class="page-header">
-    <div class="overlay">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <h1>Add Report</h1>
-                </div>
-            </div>
+    <div class="card-head">
+        <div>
+            <h2><i class="fa fa-file-text-o" style="color:var(--brand)"></i> Case <span class="code">{{ i.case_id|default:"—" }}</span></h2>
+            <p>Review the incident before writing your report.</p>
+        </div>
+        <span class="badge badge-red badge-plain"><i class="fa fa-magic"></i> {{ i.ai_category|default:"Other" }}</span>
+    </div>
+    <div class="card-body">
+        <dl class="info-list">
+            <div><dt>Reported by</dt><dd>{{ i.user_id.name }}</dd></div>
+            <div><dt>Phone</dt><dd>{{ i.user_id.phn|default:"—" }}</dd></div>
+            <div><dt>Date &amp; time</dt><dd>{{ i.date }} {{ i.time }}</dd></div>
+            <div><dt>Location</dt><dd>{{ i.plc|default:"—" }}</dd></div>
+            <div style="grid-column:1/-1"><dt>Description</dt><dd style="font-weight:500">{{ i.description|default:"—" }}</dd></div>
+        </dl>
+    {% endfor %}
+        <div class="field">
+            <label for="report">Police report <span class="req">*</span></label>
+            <textarea id="report" name="report" placeholder="Action taken, findings, next steps…" required></textarea>
         </div>
     </div>
-</div>
-<!-- End Header Section -->
-
-
-
-
-
-
-
-
-<!-- Start Contact Us Section -->
-<section id="contact" class="contact">
-<div class="container">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="section-title text-center wow fadeInDown" data-wow-duration="2s" data-wow-delay="50ms">
-                <h2>Report</h2>
-                <!-- <p>Duis aute irure dolor in reprehenderit in voluptate</p> -->
-            </div>
-        </div>
+    <div class="form-actions">
+        <a class="btn btn-outline" href="/police_view_verified_details/">Cancel</a>
+        <button type="submit" class="btn btn-primary"><i class="fa fa-check"></i> File report</button>
     </div>
-    <div class="row">
-        <div class="col-lg-12">
-        
-            <form name="sentMessage" action = "/police_add_report/" method='post' id="contactForm" novalidate>
-                {% csrf_token %}
-              
-                <div class="row">
-                    {% for i in data %}
-                    <div class="col-md-6 wow fadeInLeft" data-wow-duration="2s" data-wow-delay="600ms">
-                        <div class="form-group"></div>
-                        <input type="hidden" name="incident_id" value="{{ i.id }}">
-                        <input type="hidden" name="user_id" value="{{i.user_id.id}}">
-
-                    </div>
-                    {% endfor %}
-
-                        <div class="form-group">
-                            <textarea class="form-control" placeholder="Report *" name="report" id="report" required data-validation-required-message="Please enter your report."></textarea>
-                            <p class="help-block text-danger"></p>
-                        </div>
-                       
-                        
-                    </div>
-                  
-                    <div class="clearfix"></div>
-                    <div class="col-lg-12 text-center wow zoomIn" data-wow-duration="1s" data-wow-delay="600ms">
-                        <div id="success"></div>
-                        <button type="submit" class="btn btn-primary">Register</button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-</section>
+</form>
 {% endblock %}

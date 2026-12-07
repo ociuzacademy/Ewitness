@@ -1,92 +1,51 @@
 {% extends 'admin/admin_home.html' %}
+
+{% block title %}Case status{% endblock %}
+
+{% block header %}
+<div class="crumbs"><a href="/admin_home/">Admin</a><i class="fa fa-angle-right"></i>Incidents<i class="fa fa-angle-right"></i>Case status</div>
+<div class="page-head-row">
+    <div>
+        <h1>Case status</h1>
+        <p>Track every case and the police station handling it.</p>
+    </div>
+</div>
+{% endblock %}
+
 {% block content %}
-        <!-- Start Header Section -->
-        <div class="page-header">
-            <div class="overlay">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <h1>Current Status</h1>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Header Section -->
-        
-        
-        
-        
-        
-        <!-- Start Portfolio Section -->
-        <section id="portfolio" class="portfolio-section-1">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        
-                        <!-- Start Portfolio items -->
-                        <div class="container-fluid py-5">
-                            <div class="container">
-                                <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
-                                    <h1 class="text-primary mb-5"><span class="fw-light text-dark"></span></h1>
-                                </div>
-                                <div class="row g-25">
-                                    <div class="col-lg-30 wow fadeIn" data-wow-delay="0.1s">
-                                        <div class="wow fadeIn" data-wow-delay="0.3s">
-                                            <form action="" method="post">
-                                                {% csrf_token %}
-                                                <table class="table" border="" style="color: black;">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Sl.No.</th>
-                                                            <th>Police Station</th>
-                                                            <th>Address</th>
-                                                            <th>E-mail      </th>
-
-                                                            <th>Phone</th>
-                                                            
-                                                            
-                                                             <th>Case Number</th>
-                                                          <th>Procedure</th>
-                                                             <th>Case Status</th>
-                                                             <!-- <th></th> -->
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        {% for x in data %}
-                                                        <tr>
-                                                            <td>{{forloop.counter}}</td>
-                                                            <td>{{x.police_id.name}}</td>
-                                                            <td>{{x.police_id.adrs}}</td>
-                                                           
-                                                            <td>{{x.police_id.email}}</td>
-                                                           
-                                                            <td>{{x.police_id.phn}}</td>
-                                                           
-                                                            <td>{{x.incident_id.case_id}}</td>
-                                                            <td>{{x.incident_id.status}}</td>
-                                                            <td>{{x.status}}</td>
-                                                            <!-- {% if x.status == 'closed' %}
-                                                            <td><a href="" class="btn btn-primary w-55 py-6"> FeedBack</a></td>
-                                                            {% else %}
-                                                            <td><a href="" class="btn btn-primary w-55 py-6" disabled> FeedBack</a></td>
-
-                                                            {% endif %}
-                                                        </tr> -->
-                                                        {% endfor %}
-                                                    </tbody>
-                                                </table>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- End Portfolio items -->
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- End Portfolio Section -->
-
+<div class="card">
+    <div class="card-head">
+        <h2>All cases <span class="count">{{ data|length }}</span></h2>
+    </div>
+    <div class="table-wrap">
+        <table class="data">
+            <thead>
+                <tr><th>#</th><th>Case no.</th><th>Police station</th><th>Contact</th><th>Address</th><th>Procedure</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for x in data %}
+                <tr>
+                    <td class="num">{{ forloop.counter }}</td>
+                    <td><span class="code">{{ x.incident_id.case_id|default:"—" }}</span></td>
+                    <td style="color:var(--ink);font-weight:600">{{ x.police_id.name }}</td>
+                    <td>{{ x.police_id.phn }}<span class="sub">{{ x.police_id.email }}</span></td>
+                    <td class="wrap">{{ x.police_id.adrs }}</td>
+                    <td><span class="badge badge-blue">{{ x.incident_id.status|default:"—" }}</span></td>
+                    <td>
+                        {% if x.status|lower == 'closed' %}
+                        <span class="badge">Closed</span>
+                        {% elif x.status|lower == 'active' %}
+                        <span class="badge badge-green">Active</span>
+                        {% else %}
+                        <span class="badge badge-amber">{{ x.status|default:"Pending"|capfirst }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="7" class="empty"><i class="fa fa-tasks"></i><b>No cases yet</b>Cases appear once police file a report on a verified incident.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}

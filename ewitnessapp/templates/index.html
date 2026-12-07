@@ -1,404 +1,641 @@
 <!doctype html>
-<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
-<!--[if (gte IE 9)|!(IE)]><html lang="en" class="no-js"> <![endif]-->
 <html lang="en">
 
 <head>
-
-    <!-- Basic -->
-    <title>E-Witness | Home</title>
-
-    <!-- Define Charset -->
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>E-Witness | Report incidents. Get help faster.</title>
+    <meta name="description" content="E-Witness lets citizens report incidents with photo and video evidence, routes them to police for verification and keeps hospitals and families informed.">
 
-    <!-- Responsive Metatag -->
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Page Description and Author -->
-    <meta name="description" content="Sulfur - Responsive HTML5 Template">
-    <meta name="author" content="Shahriyar Ahmed">
+    <!-- Existing theme assets (still used by login / register pages that extend this template) -->
+    <link rel="stylesheet" href="/static/asset/bootstrap/css/bootstrap.min.css" type="text/css">
+    <link rel="stylesheet" href="/static/asset/font-awesome/css/font-awesome.min.css" type="text/css">
+    <link rel="stylesheet" href="/static/asset/css/animate.css" type="text/css">
+    <link rel="stylesheet" href="/static/asset/css/style.css" type="text/css">
+    <link rel="stylesheet" href="/static/asset/css/responsive.css" type="text/css">
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
-        /* Add some basic styles to make the dropdown look good */
-        ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
+        :root {
+            --ew-ink: #0f172a;
+            --ew-ink-2: #334155;
+            --ew-muted: #64748b;
+            --ew-line: #e2e8f0;
+            --ew-bg: #f8fafc;
+            --ew-surface: #ffffff;
+            --ew-brand: #dc2626;
+            --ew-brand-dark: #b91c1c;
+            --ew-navy: #0b1f3a;
+            --ew-navy-2: #12305a;
+            --ew-radius: 14px;
+            --ew-shadow: 0 10px 30px rgba(15, 23, 42, .08);
         }
 
-        li {
-            display: inline-block;
-            margin-right: 10px;
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            color: var(--ew-ink-2);
+            background: var(--ew-bg);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4, h5, h6 { font-family: inherit; }
+
+        .ew-container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+        /* ---------- Navigation ---------- */
+        .ew-nav {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(255, 255, 255, .92);
+            backdrop-filter: saturate(180%) blur(10px);
+            border-bottom: 1px solid var(--ew-line);
+        }
+        .ew-nav .ew-container {
+            display: flex; align-items: center; justify-content: space-between;
+            height: 70px;
+        }
+        .ew-logo {
+            display: flex; align-items: center; gap: 10px;
+            font-weight: 800; font-size: 21px; color: var(--ew-ink) !important;
+            text-decoration: none !important; padding: 0;
+        }
+        .ew-logo-mark {
+            width: 36px; height: 36px; border-radius: 10px;
+            display: grid; place-items: center;
+            background: var(--ew-brand); color: #fff; font-size: 17px;
+        }
+        .ew-logo span { color: var(--ew-brand); }
+
+        .ew-menu { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
+        .ew-menu > li { position: relative; margin: 0; }
+        .ew-menu a.ew-link, .ew-menu button.ew-link {
+            display: block; padding: 9px 14px; border-radius: 8px;
+            font-size: 15px; font-weight: 500; color: var(--ew-ink-2);
+            background: none; border: 0; text-decoration: none; cursor: pointer;
+        }
+        .ew-menu a.ew-link:hover, .ew-menu button.ew-link:hover,
+        .ew-menu a.ew-link:focus, .ew-menu button.ew-link:focus { background: #f1f5f9; color: var(--ew-ink); outline: none; }
+
+        .ew-dropdown-panel {
+            position: absolute; right: 0; top: calc(100% + 8px);
+            min-width: 220px; padding: 8px;
+            background: #fff; border: 1px solid var(--ew-line); border-radius: 12px;
+            box-shadow: var(--ew-shadow);
+            opacity: 0; visibility: hidden; transform: translateY(-4px);
+            transition: all .15s ease;
+        }
+        .ew-dropdown:hover .ew-dropdown-panel,
+        .ew-dropdown:focus-within .ew-dropdown-panel { opacity: 1; visibility: visible; transform: none; }
+        .ew-dropdown-panel a {
+            display: flex; gap: 12px; align-items: center;
+            padding: 10px 12px; border-radius: 8px;
+            color: var(--ew-ink); text-decoration: none; font-weight: 500;
+        }
+        .ew-dropdown-panel a:hover { background: #f1f5f9; text-decoration: none; }
+        .ew-dropdown-panel i { width: 18px; color: var(--ew-brand); text-align: center; }
+        .ew-dropdown-panel small { display: block; color: var(--ew-muted); font-weight: 400; font-size: 12.5px; }
+
+        .ew-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 12px 22px; border-radius: 10px;
+            font-weight: 600; font-size: 15px; text-decoration: none !important;
+            border: 1px solid transparent; transition: all .15s ease;
+        }
+        .ew-btn-primary { background: var(--ew-brand); color: #fff !important; }
+        .ew-btn-primary:hover { background: var(--ew-brand-dark); transform: translateY(-1px); }
+        .ew-btn-ghost { background: rgba(255,255,255,.08); color: #fff !important; border-color: rgba(255,255,255,.3); }
+        .ew-btn-ghost:hover { background: rgba(255,255,255,.16); }
+        .ew-btn-sm { padding: 9px 16px; font-size: 14px; }
+        .ew-menu .ew-btn-primary { margin-left: 6px; }
+
+        .ew-burger { display: none; background: none; border: 0; font-size: 22px; color: var(--ew-ink); padding: 8px; }
+
+        @media (max-width: 767px) {
+            .ew-burger { display: block; }
+            .ew-menu {
+                display: none; position: absolute; left: 0; right: 0; top: 70px;
+                flex-direction: column; align-items: stretch; gap: 2px;
+                padding: 12px 16px 18px; background: #fff; border-bottom: 1px solid var(--ew-line);
+            }
+            .ew-menu.open { display: flex; }
+            .ew-dropdown-panel { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; padding: 0 0 0 12px; }
+            .ew-menu .ew-btn-primary { margin: 8px 0 0; justify-content: center; }
         }
 
-        a {
-            text-decoration: none;
-            color: black;
-            padding: 8px 12px;
-            display: block;
-            position: relative;
+        /* ---------- Hero ---------- */
+        .ew-hero {
+            position: relative; overflow: hidden;
+            background:
+                radial-gradient(900px 400px at 85% -10%, rgba(220, 38, 38, .35), transparent 60%),
+                radial-gradient(700px 400px at -10% 110%, rgba(59, 130, 246, .25), transparent 60%),
+                linear-gradient(160deg, var(--ew-navy), var(--ew-navy-2));
+            color: #fff; padding: 96px 0 110px;
+        }
+        .ew-hero .ew-container { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+        .ew-eyebrow {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 6px 12px; border-radius: 999px;
+            background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+            font-size: 13px; font-weight: 600; letter-spacing: .02em; color: #fecaca;
+        }
+        .ew-eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 0 4px rgba(239,68,68,.25); }
+        .ew-hero h1 {
+            font-size: 54px; line-height: 1.08; font-weight: 800; letter-spacing: -.02em;
+            color: #fff; margin: 20px 0 18px; text-transform: none;
+        }
+        .ew-hero h1 em { font-style: normal; color: #f87171; }
+        .ew-hero p.lead { font-size: 18px; line-height: 1.65; color: #cbd5e1; max-width: 540px; margin-bottom: 32px; }
+        .ew-hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+        .ew-hero-note { margin-top: 22px; font-size: 13.5px; color: #94a3b8; }
+        .ew-hero-note i { color: #fbbf24; margin-right: 6px; }
+
+        .ew-hero-card {
+            background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+            border-radius: 18px; padding: 22px; backdrop-filter: blur(6px);
+        }
+        .ew-hero-card h4 { color: #fff; font-size: 14px; font-weight: 600; margin: 0 0 16px; display: flex; justify-content: space-between; text-transform: none; }
+        .ew-hero-card h4 small { color: #86efac; font-weight: 500; }
+        .ew-timeline { list-style: none; margin: 0; padding: 0; }
+        .ew-timeline li { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.08); margin: 0; }
+        .ew-timeline li:first-child { border-top: 0; }
+        .ew-timeline .ico {
+            flex: none; width: 38px; height: 38px; border-radius: 10px;
+            display: grid; place-items: center; font-size: 16px;
+        }
+        .ew-timeline b { display: block; color: #fff; font-weight: 600; font-size: 14.5px; }
+        .ew-timeline span { color: #94a3b8; font-size: 13px; }
+        .ico-red { background: rgba(239,68,68,.18); color: #fca5a5; }
+        .ico-amber { background: rgba(245,158,11,.18); color: #fcd34d; }
+        .ico-blue { background: rgba(59,130,246,.18); color: #93c5fd; }
+        .ico-green { background: rgba(34,197,94,.18); color: #86efac; }
+
+        /* ---------- Sections ---------- */
+        .ew-section { padding: 96px 0; }
+        .ew-section-alt { background: var(--ew-surface); border-top: 1px solid var(--ew-line); border-bottom: 1px solid var(--ew-line); }
+        .ew-head { max-width: 640px; margin: 0 auto 56px; text-align: center; }
+        .ew-head .tag { color: var(--ew-brand); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+        .ew-head h2 { font-size: 38px; font-weight: 800; letter-spacing: -.02em; color: var(--ew-ink); margin: 10px 0 14px; text-transform: none; }
+        .ew-head p { font-size: 17px; color: var(--ew-muted); line-height: 1.65; margin: 0; }
+
+        .ew-grid { display: grid; gap: 22px; }
+        .ew-grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .ew-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+        .ew-card {
+            background: var(--ew-surface); border: 1px solid var(--ew-line);
+            border-radius: var(--ew-radius); padding: 28px;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+        .ew-card:hover { transform: translateY(-3px); box-shadow: var(--ew-shadow); }
+        .ew-card .ew-icon {
+            width: 48px; height: 48px; border-radius: 12px; margin-bottom: 18px;
+            display: grid; place-items: center; font-size: 20px;
+            background: #fef2f2; color: var(--ew-brand);
+        }
+        .ew-card h3 { font-size: 18px; font-weight: 700; color: var(--ew-ink); margin: 0 0 8px; text-transform: none; }
+        .ew-card p { font-size: 15px; line-height: 1.65; color: var(--ew-muted); margin: 0; }
+
+        .ew-step { position: relative; padding-top: 8px; }
+        .ew-step .num {
+            width: 44px; height: 44px; border-radius: 50%;
+            display: grid; place-items: center; margin-bottom: 18px;
+            background: var(--ew-ink); color: #fff; font-weight: 700;
+        }
+        .ew-step h3 { font-size: 17px; font-weight: 700; color: var(--ew-ink); margin: 0 0 8px; text-transform: none; }
+        .ew-step p { font-size: 15px; line-height: 1.6; color: var(--ew-muted); margin: 0; }
+
+        .ew-role { display: flex; flex-direction: column; }
+        .ew-role ul { list-style: none; margin: 16px 0 24px; padding: 0; flex: 1; }
+        .ew-role li { display: flex; gap: 10px; margin: 0 0 10px; font-size: 15px; color: var(--ew-ink-2); }
+        .ew-role li i { color: #16a34a; margin-top: 4px; }
+        .ew-role .ew-btn { align-self: flex-start; }
+        .ew-btn-outline { border-color: var(--ew-line); color: var(--ew-ink) !important; background: #fff; }
+        .ew-btn-outline:hover { border-color: var(--ew-ink); }
+
+        .ew-about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+        .ew-about img { width: 100%; border-radius: 18px; box-shadow: var(--ew-shadow); object-fit: cover; aspect-ratio: 4 / 3; }
+        .ew-about h2 { font-size: 34px; font-weight: 800; letter-spacing: -.02em; color: var(--ew-ink); margin: 10px 0 16px; text-transform: none; }
+        .ew-about p { font-size: 16.5px; line-height: 1.75; color: var(--ew-muted); }
+
+        .ew-cta {
+            background: linear-gradient(135deg, var(--ew-brand), #9f1239);
+            border-radius: 22px; padding: 56px; color: #fff;
+            display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+        }
+        .ew-cta h2 { color: #fff; font-size: 32px; font-weight: 800; margin: 0 0 8px; text-transform: none; }
+        .ew-cta p { color: #fee2e2; margin: 0; font-size: 16.5px; }
+        .ew-btn-white { background: #fff; color: var(--ew-brand) !important; }
+        .ew-btn-white:hover { background: #fff1f2; }
+
+        /* ---------- Footer ---------- */
+        .ew-footer { background: var(--ew-navy); color: #94a3b8; padding: 64px 0 28px; }
+        .ew-footer-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 40px; }
+        .ew-footer .ew-logo { color: #fff !important; margin-bottom: 14px; }
+        .ew-footer p { font-size: 14.5px; line-height: 1.7; max-width: 360px; }
+        .ew-footer h5 { color: #fff; font-size: 14px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin: 4px 0 16px; }
+        .ew-footer ul { list-style: none; margin: 0; padding: 0; }
+        .ew-footer li { margin: 0 0 10px; display: block; }
+        .ew-footer li a { color: #cbd5e1; padding: 0; display: inline; font-size: 14.5px; }
+        .ew-footer li a:hover { color: #fff; text-decoration: none; }
+        .ew-footer li i { width: 18px; color: #f87171; }
+        .ew-footer-bottom {
+            margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.08);
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13.5px;
         }
 
-        /* Style the dropdown menu */
-        .dropdown {
-            position: relative;
-            display: inline-block;
+        /* ---------- Auth pages (login / register) ---------- */
+        .ew-auth {
+            min-height: calc(100vh - 70px); padding: 56px 0 72px;
+            background:
+                radial-gradient(700px 360px at 100% 0, rgba(220, 38, 38, .10), transparent 60%),
+                radial-gradient(600px 360px at 0 100%, rgba(59, 130, 246, .08), transparent 60%),
+                var(--ew-bg);
         }
-
-        .dropdown-content {
-            display: none;
-            position: absolute;
-            background-color: #f9f9f9;
-            min-width: 160px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-            z-index: 1;
+        .ew-auth-shell {
+            display: grid; grid-template-columns: .95fr 1.05fr; max-width: 1040px; margin: 0 auto;
+            background: #fff; border: 1px solid var(--ew-line); border-radius: 22px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, .10); overflow: hidden;
         }
+        .ew-auth-shell.narrow { max-width: 920px; }
+        .ew-auth-side {
+            position: relative; padding: 44px 40px; color: #cbd5e1;
+            background:
+                radial-gradient(500px 260px at 100% 0, rgba(220, 38, 38, .35), transparent 65%),
+                linear-gradient(160deg, var(--ew-navy), var(--ew-navy-2));
+            display: flex; flex-direction: column;
+        }
+        .ew-auth-side .ew-eyebrow { align-self: flex-start; }
+        .ew-auth-side h2 { color: #fff; font-size: 30px; font-weight: 800; line-height: 1.2; letter-spacing: -.02em; margin: 20px 0 12px; text-transform: none; }
+        .ew-auth-side p { font-size: 15.5px; line-height: 1.65; color: #cbd5e1; margin: 0 0 26px; }
+        .ew-auth-points { list-style: none; margin: 0; padding: 0; }
+        .ew-auth-points li { display: flex; gap: 14px; margin: 0 0 18px; }
+        .ew-auth-points .ico {
+            flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center;
+            background: rgba(255, 255, 255, .08); color: #fca5a5; font-size: 16px;
+        }
+        .ew-auth-points b { display: block; color: #fff; font-weight: 600; font-size: 14.5px; }
+        .ew-auth-points span { font-size: 13.5px; color: #94a3b8; }
+        .ew-auth-side .foot-note { margin-top: auto; padding-top: 18px; font-size: 13px; color: #94a3b8; border-top: 1px solid rgba(255,255,255,.08); }
+        .ew-auth-side .foot-note i { color: #fbbf24; margin-right: 6px; }
 
-        .dropdown:hover .dropdown-content {
-            display: block;
+        .ew-auth-main { padding: 44px 44px 40px; }
+        .ew-auth-main h1 { font-size: 26px; font-weight: 800; color: var(--ew-ink); margin: 0 0 6px; letter-spacing: -.02em; text-transform: none; }
+        .ew-auth-main .lead-sm { color: var(--ew-muted); font-size: 15px; margin: 0 0 26px; }
+
+        .ew-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px; background: #f1f5f9; border-radius: 12px; margin-bottom: 26px; }
+        .ew-tabs a {
+            display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 10px; border-radius: 9px;
+            font-size: 14px; font-weight: 600; color: var(--ew-muted); text-decoration: none;
+        }
+        .ew-tabs a:hover { color: var(--ew-ink); text-decoration: none; }
+        .ew-tabs a.active { background: #fff; color: var(--ew-ink); box-shadow: 0 1px 3px rgba(15,23,42,.1); }
+
+        .ew-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 16px; }
+        .ew-form .full { grid-column: 1 / -1; }
+        .ew-field label { display: block; font-size: 13.5px; font-weight: 600; color: var(--ew-ink); margin: 0 0 6px; }
+        .ew-field label .req { color: var(--ew-brand); }
+        .ew-input { position: relative; }
+        .ew-input > i.lead-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 15px; pointer-events: none; }
+        .ew-input.ta > i.lead-ico { top: 15px; transform: none; }
+        .ew-field input, .ew-field textarea {
+            width: 100%; padding: 12px 14px 12px 40px; border: 1px solid var(--ew-line); border-radius: 10px;
+            font: inherit; font-size: 15px; color: var(--ew-ink); background: #fff; box-shadow: none;
+            transition: border-color .15s ease, box-shadow .15s ease;
+        }
+        .ew-field textarea { min-height: 92px; resize: vertical; }
+        .ew-field input:focus, .ew-field textarea:focus { outline: none; border-color: var(--ew-brand); box-shadow: 0 0 0 3px rgba(220, 38, 38, .12); }
+        .ew-eye {
+            position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+            border: 0; background: none; color: #94a3b8; padding: 8px 10px; cursor: pointer; border-radius: 8px;
+        }
+        .ew-eye:hover { color: var(--ew-ink); background: #f1f5f9; }
+        .ew-field .hint { font-size: 12.5px; color: var(--ew-muted); margin-top: 5px; }
+
+        .ew-submit { width: 100%; justify-content: center; padding: 13px 22px; font-size: 15.5px; border: 0; cursor: pointer; margin-top: 8px; }
+        .ew-switch { text-align: center; margin: 22px 0 0; font-size: 14.5px; color: var(--ew-muted); }
+        .ew-switch a { display: inline; padding: 0; color: var(--ew-brand); font-weight: 600; }
+
+        .ew-alert {
+            display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 12px;
+            margin-bottom: 22px; font-size: 14.5px; line-height: 1.5;
+        }
+        .ew-alert i { font-size: 17px; margin-top: 2px; }
+        .ew-alert b { display: block; color: var(--ew-ink); }
+        .ew-alert-error { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+        .ew-alert-error i { color: var(--ew-brand); }
+        .ew-alert-success { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; }
+        .ew-alert-success i { color: #16a34a; }
+        .ew-alert-info { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+        .ew-alert-info i { color: #2563eb; }
+
+        @media (max-width: 860px) {
+            .ew-auth { padding: 28px 0 48px; }
+            .ew-auth-shell { grid-template-columns: 1fr; }
+            .ew-auth-side { padding: 32px 28px; }
+            .ew-auth-side .ew-auth-points, .ew-auth-side .foot-note { display: none; }
+            .ew-auth-main { padding: 32px 24px; }
+        }
+        @media (max-width: 520px) { .ew-form { grid-template-columns: 1fr; } }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 991px) {
+            .ew-hero .ew-container, .ew-about { grid-template-columns: 1fr; }
+            .ew-hero h1 { font-size: 42px; }
+            .ew-grid-3, .ew-grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .ew-footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 575px) {
+            .ew-hero { padding: 64px 0 72px; }
+            .ew-hero h1 { font-size: 34px; }
+            .ew-head h2 { font-size: 30px; }
+            .ew-grid-3, .ew-grid-4, .ew-footer-grid { grid-template-columns: 1fr; }
+            .ew-cta { padding: 36px 28px; }
+            .ew-section { padding: 72px 0; }
         }
     </style>
-    <!-- Bootstrap CSS  -->
-    <link rel="stylesheet" href="/static/asset/bootstrap/css/bootstrap.min.css" type="text/css">
-
-    <!-- Font Awesome CSS -->
-    <link rel="stylesheet" href="/static/asset/font-awesome/css/font-awesome.min.css" type="text/css">
-
-    <!-- Owl Carousel CSS -->
-    <link rel="stylesheet" href="/static/asset/css/owl.carousel.css" type="text/css">
-    <link rel="stylesheet" href="/static/asset/css/owl.theme.css" type="text/css">
-    <link rel="stylesheet" href="/static/asset/css/owl.transitions.css" type="text/css">
-
-    <!-- Css3 Transitions Styles  -->
-    <link rel="stylesheet" type="text/css" href="/static/asset/css/animate.css">
-
-    <!-- Lightbox CSS -->
-    <link rel="stylesheet" type="text/css" href="/static/asset/css/lightbox.css">
-
-    <!-- Sulfur CSS Styles  -->
-    <link rel="stylesheet" type="text/css" href="/static/asset/css/style.css">
-
-    <!-- Responsive CSS Style -->
-    <link rel="stylesheet" type="text/css" href="/static/asset/css/responsive.css">
-
-
-    <script src="/static/asset/js/modernizrr.js"></script>
-
-
 </head>
 
 <body>
 
-    <header class="clearfix">
+    <!-- ========== Navigation ========== -->
+    <header class="ew-nav">
+        <div class="ew-container">
+            <a class="ew-logo" href="/">
+                <span class="ew-logo-mark"><i class="fa fa-eye"></i></span>
+                E-<span>Witness</span>
+            </a>
 
-        <!-- Start Top Bar -->
-       <!-- .container -->
-        <!-- End Top Bar -->
+            <button class="ew-burger" type="button" aria-label="Toggle menu"
+                onclick="document.getElementById('ewMenu').classList.toggle('open')">
+                <i class="fa fa-bars"></i>
+            </button>
 
-        <!-- Start  Logo & Naviagtion  -->
-
-        <div class="navbar navbar-default navbar-top">
-            <div class="container">
-                <div class="navbar-header">
-                    <!-- Stat Toggle Nav Link For Mobiles -->
-                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                        <i class="fa fa-bars"></i>
+            <ul class="ew-menu" id="ewMenu">
+                <li><a class="ew-link" href="/">Home</a></li>
+                <li><a class="ew-link" href="/#features">Features</a></li>
+                <li><a class="ew-link" href="/#how-it-works">How it works</a></li>
+                <li class="ew-dropdown">
+                    <button class="ew-link" type="button" aria-haspopup="true">
+                        Register <i class="fa fa-angle-down"></i>
                     </button>
-                    <!-- End Toggle Nav Link For Mobiles -->
-                    <a class="navbar-brand" href="#">E-Witness</a>
-                </div>
-                <div class="navbar-collapse collapse">
-
-                    <!-- Start Navigation List -->
-                    <ul class="nav navbar-nav navbar-right">
-                        <li>
-                            <a class="" href="/">Home</a>
-                        </li>
-                        <!-- <li>
-                            <a href="about.html">About Us</a>
-                        </li>
-                        <li>
-                            <a href="service.html">Service</a>
-                        </li> -->
-
-                        <!-- <li>
-                            <a href="/user_register/">User Register</a>
-                        </li>
-                        <li>
-                            <a href="/police_register/">Police Register</a>
-                        </li> -->
-                        <li class="nav-item dropdown"
-                         style="visibility: visible !important;opacity: 1 !important;position: relative !important;width: auto  !important;">
-                            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                Register
-                            </a>
-                            <div class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <a class="dropdown-item" href="/user_register/">User</a>
-                                <a class="dropdown-item" href="/police_register/">Police </a>
-                            </div>
-                        </li>
-
-                        <!-- <ul>
-                                <li class="dropdown">
-                                    <a href="#">Registration</a>
-                                    <div class="dropdown-content">
-                                        <a href="/user_register/">User Register</a>
-                                        <a href="/police_register/">Police Register</a>
-                                    </div>
-                                </li>
-                            </ul> -->
-
-                        <!-- <li>
-                                <a href="/login/">Login</a>
-                                <ul class="dropdown">
-                                    <li>
-                                        <a href="blog-item.html">Item Page</a>
-                                    </li>
-                                </ul>
-                            </li> -->
-                            <li><a href="/login/">Login</a>
-                            </li>
-                        <!-- <li><a href="contact.html">Contact</a>
-                        </li> -->
-                    </ul>
-                    <!-- End Navigation List -->
-                </div>
-            </div>
+                    <div class="ew-dropdown-panel">
+                        <a href="/user_register/">
+                            <i class="fa fa-user"></i>
+                            <div>Citizen<small>Report incidents and track cases</small></div>
+                        </a>
+                        <a href="/police_register/">
+                            <i class="fa fa-shield"></i>
+                            <div>Police officer<small>Verify reports and manage cases</small></div>
+                        </a>
+                    </div>
+                </li>
+                <li><a class="ew-btn ew-btn-primary ew-btn-sm" href="/login/"><i class="fa fa-sign-in"></i> Login</a></li>
+            </ul>
         </div>
-        <!-- End Header Logo & Naviagtion -->
-
     </header>
+
     {% block content %}
 
-    <!-- Start Header Section -->
-    <div class="banner">
-        <div class="overlay">
-            <div class="container">
-                <div class="intro-text">
-                    <h1>Welcome To The <span>E-Witness</span></h1>
-                    <p>Upload your incident with the <br> power of a digital media platform</p>
-                   
+    <!-- ========== Hero ========== -->
+    <section class="ew-hero">
+        <div class="ew-container">
+            <div>
+                <span class="ew-eyebrow"><span class="dot"></span> Citizen incident reporting</span>
+                <h1>Saw something? <em>Be the witness</em> that gets help there faster.</h1>
+                <p class="lead">
+                    Upload photos and videos of an accident or incident in seconds. E-Witness classifies the report,
+                    routes it to the police for verification and keeps hospitals and families informed.
+                </p>
+                <div class="ew-hero-cta">
+                    <a class="ew-btn ew-btn-primary" href="/user_register/"><i class="fa fa-camera"></i> Report an incident</a>
+                    <a class="ew-btn ew-btn-ghost" href="/login/">Sign in <i class="fa fa-arrow-right"></i></a>
                 </div>
+                <p class="ew-hero-note"><i class="fa fa-exclamation-triangle"></i>In a life-threatening emergency, call your local emergency number first.</p>
             </div>
-        </div>
-    </div>
-    <!-- End Header Section -->
 
-
-    <!-- Start About Us Section -->
-    <section id="about-section" class="about-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="section-title text-center wow fadeInDown" data-wow-duration="2s" data-wow-delay="50ms">
-                        <h2>About Us</h2>
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-5">
-                    <div class="about-img">
-                        <img src="/static/asset/images/corporate1.jpg" class="img-responsive" alt="About images">
-                        <div class="head-text">
-                            <p></p>
-                            <span></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-7">
-                    <div class="about-text">
-                        <p>A particular case is a particular situation or incident, especially one that you are using as an individual example or instance of something.</p>
-                    </div>
-
-                   
-
-                </div>
-
-
-
+            <div class="ew-hero-card">
+                <h4>How a report moves <small><i class="fa fa-circle"></i> Live tracking</small></h4>
+                <ul class="ew-timeline">
+                    <li>
+                        <div class="ico ico-red"><i class="fa fa-upload"></i></div>
+                        <div><b>Incident reported</b><span>Witness uploads media, location and details</span></div>
+                    </li>
+                    <li>
+                        <div class="ico ico-amber"><i class="fa fa-magic"></i></div>
+                        <div><b>AI classification</b><span>The incident type is identified automatically</span></div>
+                    </li>
+                    <li>
+                        <div class="ico ico-blue"><i class="fa fa-shield"></i></div>
+                        <div><b>Police verification</b><span>Officers verify the report and file details</span></div>
+                    </li>
+                    <li>
+                        <div class="ico ico-green"><i class="fa fa-hospital-o"></i></div>
+                        <div><b>Hospital informed</b><span>Patient condition updates are shared</span></div>
+                    </li>
+                </ul>
             </div>
         </div>
     </section>
 
+    <!-- ========== Features ========== -->
+    <section class="ew-section" id="features">
+        <div class="ew-container">
+            <div class="ew-head">
+                <span class="tag">Features</span>
+                <h2>One platform from report to recovery</h2>
+                <p>E-Witness connects citizens, police and hospitals so that no report is lost and every case can be followed.</p>
+            </div>
 
-    <!-- Start Call to Action Section -->
-   
-    <!-- End Call to Action Section -->
+            <div class="ew-grid ew-grid-3">
+                <div class="ew-card">
+                    <div class="ew-icon"><i class="fa fa-camera-retro"></i></div>
+                    <h3>Media-backed reports</h3>
+                    <p>Attach photos or video with the location and a description, so responders see exactly what happened.</p>
+                </div>
+                <div class="ew-card">
+                    <div class="ew-icon"><i class="fa fa-magic"></i></div>
+                    <h3>AI incident classification</h3>
+                    <p>Each report is categorised automatically, which helps the right team prioritise it sooner.</p>
+                </div>
+                <div class="ew-card">
+                    <div class="ew-icon"><i class="fa fa-check-circle"></i></div>
+                    <h3>Police verification</h3>
+                    <p>Approved officers review and verify incidents, add reports and close cases when they are resolved.</p>
+                </div>
+                <div class="ew-card">
+                    <div class="ew-icon"><i class="fa fa-hospital-o"></i></div>
+                    <h3>Hospital coordination</h3>
+                    <p>Police can notify registered hospitals directly, and patient condition updates flow back.</p>
+                </div>
+                <div class="ew-card">
+                    <div class="ew-icon"><i class="fa fa-search"></i></div>
+                    <h3>Patient condition search</h3>
+                    <p>Families and witnesses can look up verified patient condition updates without phoning around.</p>
+                </div>
+                <div class="ew-card">
+                    <div class="ew-icon"><i class="fa fa-line-chart"></i></div>
+                    <h3>Case status tracking</h3>
+                    <p>Follow every report from submission to closure, and leave feedback once it is done.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- ========== How it works ========== -->
+    <section class="ew-section ew-section-alt" id="how-it-works">
+        <div class="ew-container">
+            <div class="ew-head">
+                <span class="tag">How it works</span>
+                <h2>Four steps, minutes apart</h2>
+                <p>Reporting takes less than a minute. Everything after that happens behind the scenes.</p>
+            </div>
 
+            <div class="ew-grid ew-grid-4">
+                <div class="ew-step">
+                    <div class="num">1</div>
+                    <h3>Create an account</h3>
+                    <p>Register as a citizen with your name, phone and address.</p>
+                </div>
+                <div class="ew-step">
+                    <div class="num">2</div>
+                    <h3>Report the incident</h3>
+                    <p>Upload media and details. AI classifies the incident type.</p>
+                </div>
+                <div class="ew-step">
+                    <div class="num">3</div>
+                    <h3>Police respond</h3>
+                    <p>Officers verify the report and inform the nearest hospital.</p>
+                </div>
+                <div class="ew-step">
+                    <div class="num">4</div>
+                    <h3>Stay informed</h3>
+                    <p>Track case status and patient condition until the case is closed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- ========== Roles ========== -->
+    <section class="ew-section" id="join">
+        <div class="ew-container">
+            <div class="ew-head">
+                <span class="tag">Get started</span>
+                <h2>Who is E-Witness for?</h2>
+            </div>
 
-    <!-- Start Team Member Section -->
-   
-    <!-- End Team Member Section -->
+            <div class="ew-grid ew-grid-3" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); max-width: 860px; margin: 0 auto;">
+                <div class="ew-card ew-role">
+                    <div class="ew-icon"><i class="fa fa-user"></i></div>
+                    <h3>Citizens and witnesses</h3>
+                    <ul>
+                        <li><i class="fa fa-check"></i> Report incidents with photos and video</li>
+                        <li><i class="fa fa-check"></i> Track the status of your case</li>
+                        <li><i class="fa fa-check"></i> Check patient condition updates</li>
+                    </ul>
+                    <a class="ew-btn ew-btn-primary" href="/user_register/">Register as citizen</a>
+                </div>
+                <div class="ew-card ew-role">
+                    <div class="ew-icon"><i class="fa fa-shield"></i></div>
+                    <h3>Police officers</h3>
+                    <ul>
+                        <li><i class="fa fa-check"></i> Verify and act on incoming reports</li>
+                        <li><i class="fa fa-check"></i> Inform hospitals and file reports</li>
+                        <li><i class="fa fa-check"></i> Manage and close cases</li>
+                    </ul>
+                    <a class="ew-btn ew-btn-outline" href="/police_register/">Register as officer</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <!-- ========== About ========== -->
+    <section class="ew-section ew-section-alt" id="about">
+        <div class="ew-container ew-about">
+            <img src="/static/asset/images/corporate1.jpg" alt="People working together">
+            <div>
+                <div class="ew-head" style="text-align:left; margin:0;"><span class="tag">About us</span></div>
+                <h2>Every witness can make a difference</h2>
+                <p>
+                    Many incidents go unreported because people don't know who to tell or how. E-Witness gives every
+                    bystander a simple, trusted way to share what they saw, and gives the authorities verified,
+                    evidence-backed information they can act on.
+                </p>
+                <p>
+                    Every report is treated as a case: it is reviewed, verified and followed through until it is closed.
+                </p>
+            </div>
+        </div>
+    </section>
 
-    <!-- Start Portfolio Section -->
-   
-    <!-- End Portfolio Section -->
+    <!-- ========== CTA ========== -->
+    <section class="ew-section">
+        <div class="ew-container">
+            <div class="ew-cta">
+                <div>
+                    <h2>Ready to make your community safer?</h2>
+                    <p>Create a free account and file your first report in under a minute.</p>
+                </div>
+                <a class="ew-btn ew-btn-white" href="/user_register/">Get started <i class="fa fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </section>
 
-
-    <!-- Start Service Section -->
-   
-    <!-- Start Service Section -->
-
-
-
-    <!-- Start Testimonial Section -->
-   
-    <!-- End Testimonial Section -->
-
-
-    <!-- Start Client Section -->
-    
-    <!-- End Client Section -->
     {% endblock %}
 
-
-    <!-- Start Footer Section -->
-    <section id="footer-section" class="footer-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-3">
-                    <div class="section-heading-2">
-                        <h3 class="section-title">
-                            <span>Office Address</span>
-                        </h3>
-                    </div>
-
-                    <div class="footer-address">
-                        <ul>
-                            <li class="footer-contact"><i class="fa fa-home"></i>123, Second Street name, Address</li>
-                            <li class="footer-contact"><i class="fa fa-envelope"></i><a href="#">info@domain.com</a>
-                            </li>
-                            <li class="footer-contact"><i class="fa fa-phone"></i>+1 (123) 456-7890</li>
-                            <li class="footer-contact"><i class="fa fa-globe"></i><a href="#"
-                                    target="_blank">www.domain.com</a></li>
-                        </ul>
-                    </div>
-                </div><!--/.col-md-3 -->
-
-
-                <div class="col-md-3">
-                    <div class="section-heading-2">
-                        <h3 class="section-title">
-                            <span></span>
-                        </h3>
-                    </div>
-
-                    <div class="latest-tweet">
-                        <div class="media">
-                            <div class="media-left">
-                            </div>
-                            <div class="media-body">
-                                <h4 class="media-heading"></h4>
-                                <p></p>
-                            </div>
-                        </div>
-                    </div>
-                </div><!--/.col-md-3 -->
-
-                <div class="col-md-3">
-                    <div class="section-heading-2">
-                        <h3 class="section-title">
-                            <span></span>
-                        </h3>
-                    </div>
-                    <div class="subscription">
-                        <p></p>
-                        <div class="form-group">
-                           
-                        </div>
-                    </div>
+    <!-- ========== Footer ========== -->
+    <footer class="ew-footer">
+        <div class="ew-container">
+            <div class="ew-footer-grid">
+                <div>
+                    <a class="ew-logo" href="/">
+                        <span class="ew-logo-mark"><i class="fa fa-eye"></i></span>
+                        E-<span>Witness</span>
+                    </a>
+                    <p>A digital witness platform that connects citizens, police and hospitals so incidents are reported, verified and resolved faster.</p>
                 </div>
+                <div>
+                    <h5>Platform</h5>
+                    <ul>
+                        <li><a href="/#features">Features</a></li>
+                        <li><a href="/#how-it-works">How it works</a></li>
+                        <li><a href="/user_register/">Citizen registration</a></li>
+                        <li><a href="/police_register/">Police registration</a></li>
+                        <li><a href="/login/">Login</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5>Contact</h5>
+                    <ul>
+                        <li><i class="fa fa-map-marker"></i> 123, Second Street, Address</li>
+                        <li><i class="fa fa-envelope"></i> <a href="mailto:info@domain.com">info@domain.com</a></li>
+                        <li><i class="fa fa-phone"></i> +1 (123) 456-7890</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="ew-footer-bottom">
+                <span>&copy; <script>document.write(new Date().getFullYear())</script> E-Witness. All rights reserved.</span>
+                <span>Report responsibly. False reports may be subject to legal action.</span>
+            </div>
+        </div>
+    </footer>
 
-                <div class="col-md-3">
-                    <div class="section-heading-2">
-                        <h3 class="section-title">
-                            <span>FLICKR STREAM</span>
-                        </h3>
-                    </div>
-
-                    <div class="flickr-widget">
-                        <ul class="flickr-list">
-                            <li>
-                                <a href="/static/asset/images/portfolio/img1.jpg" data-lightbox="picture-1">
-                                    <img src="/static/asset/images/portfolio/img1.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/static/asset/images/portfolio/img2.jpg" data-lightbox="picture-2">
-                                    <img src="/static/asset/images/portfolio/img2.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/static/asset/images/portfolio/img3.jpg" data-lightbox="picture-3">
-                                    <img src="/static/asset/images/portfolio/img3.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/static/asset/images/portfolio/img4.jpg" data-lightbox="picture-4">
-                                    <img src="/static/asset/images/portfolio/img4.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/static/asset/images/portfolio/img5.jpg" data-lightbox="picture-5">
-                                    <img src="/static/asset/images/portfolio/img5.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/static/asset/images/portfolio/img6.jpg" data-lightbox="picture-6">
-                                    <img src="/static/asset/images/portfolio/img6.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/static/asset/images/portfolio/img1.jpg" data-lightbox="picture-7">
-                                    <img src="/static/asset/images/portfolio/img1.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                            <li>
-                                <a href="/static/asset/images/portfolio/img2.jpg" data-lightbox="picture-8">
-                                    <img src="/static/asset/images/portfolio/img2.jpg" alt="" class="img-responsive">
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div><!--/.col-md-3 -->
-            </div><!--/.row -->
-        </div><!-- /.container -->
-    </section>
-    <!-- End Footer Section -->
-
-
-    <!-- Start CCopyright Section -->
-    
-    <!-- End CCopyright Section -->
-
-
-
-    <!-- Sulfur JS File -->
-
-    
     <script src="/static/asset/js/jquery-2.1.3.min.js"></script>
-    <script src="/static/asset/js/jquery-migrate-1.2.1.min.js"></script>
     <script src="/static/asset/bootstrap/js/bootstrap.min.js"></script>
-    <script src="/static/asset/js/owl.carousel.min.js"></script>
-    <script src="/static/asset/js/jquery.appear.js"></script>
-    <script src="/static/asset/js/jquery.fitvids.js"></script>
-    <script src="/static/asset/js/jquery.nicescroll.min.js"></script>
-    <script src="/static/asset/js/lightbox.min.js"></script>
-    <script src="/static/asset/js/count-to.js"></script>
-    <script src="/static/asset/js/styleswitcher.js"></script>
-
-    <script src="/static/asset/js/map.js"></script>
-    <script src="/static/http://maps.googleapis.com/maps/api/js?sensor=false"></script>
-    <script src="/static/asset/js/script.js"></script>
-
+    <script>
+        // Show / hide a password field: <button class="ew-eye" onclick="ewTogglePw(this)">
+        function ewTogglePw(btn) {
+            var input = btn.parentNode.querySelector('input');
+            var show = input.type === 'password';
+            input.type = show ? 'text' : 'password';
+            btn.querySelector('i').className = show ? 'fa fa-eye-slash' : 'fa fa-eye';
+            btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+        }
+    </script>
 
 </body>
 

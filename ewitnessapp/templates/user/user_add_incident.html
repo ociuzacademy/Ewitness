@@ -1,125 +1,143 @@
 {% extends 'user/user_home.html' %}
-{% block content%}
 
-        
-        <!-- Start Header Section -->
-        <div class="page-header">
-            <div class="overlay">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <h1>Upload here</h1>
-                        </div>
+{% block title %}Report incident{% endblock %}
+
+{% block header %}
+<div class="crumbs"><a href="/user_home/">Home</a><i class="fa fa-angle-right"></i>Report incident</div>
+<div class="page-head-row">
+    <div>
+        <h1>Report an incident</h1>
+        <p>Share what you saw. The police will review your report, and AI will classify it automatically.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<form class="card" action="/user_add_incident/" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="form-sections">
+
+        <!-- 1. Evidence -->
+        <section class="form-section">
+            <div class="card-head">
+                <div>
+                    <h2><span class="count">1</span> Evidence</h2>
+                    <p>A clear photo and a short video help the police verify your report faster.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="form-grid stack">
+                    <div class="field">
+                        <label>Incident photo</label>
+                        <label class="upload" for="incidentimage">
+                            <input type="file" id="incidentimage" name="incidentimage" accept="image/*">
+                            <span class="u-ico"><i class="fa fa-picture-o"></i></span>
+                            <div><b>Upload a photo</b><span data-default="JPG or PNG">JPG or PNG</span></div>
+                        </label>
+                    </div>
+                    <div class="field">
+                        <label>Incident video</label>
+                        <label class="upload" for="incidentvideo">
+                            <input type="file" id="incidentvideo" name="incidentvideo" accept="video/*">
+                            <span class="u-ico"><i class="fa fa-video-camera"></i></span>
+                            <div><b>Upload a video</b><span data-default="MP4 recommended">MP4 recommended</span></div>
+                        </label>
                     </div>
                 </div>
             </div>
-        </div>
-        <!-- End Header Section -->
-        
-        
-        
-        
-        
-        
+        </section>
 
-        
-        <!-- Start Contact Us Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="section-title text-center wow fadeInDown" data-wow-duration="2s" data-wow-delay="50ms">
-                        <h2>Upload Incident</h2>
-                        <!-- <p>User Registeration</p> -->
+        <!-- 2. What happened -->
+        <section class="form-section">
+            <div class="card-head">
+                <div>
+                    <h2><span class="count">2</span> What happened</h2>
+                    <p>Describe the incident in your own words. This is used for the AI classification.</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="form-grid stack">
+                    <div class="field">
+                        <label for="description">Description <span class="req">*</span></label>
+                        <textarea id="description" name="description" placeholder="e.g. Two-wheeler collided with a car at the junction, rider injured and lying on the road…" required></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="date">Date <span class="req">*</span></label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="field">
+                        <label for="time">Time <span class="req">*</span></label>
+                        <input type="time" id="time" name="time" required>
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-lg-12">
-                    <form name="sentMessage" action = "/user_add_incident/" method='post' id="contactForm" novalidate enctype="multipart/form-data">
-                        {% csrf_token %}
-                        <div class="row">
-                            <div class="col-md-6 wow fadeInLeft" data-wow-duration="2s" data-wow-delay="600ms">
-                                
-                                
-                                <div class="form-group">
-                                    <label for="incidentFile">Upload Incident  Image:</label><br>
-                                    <input type="file" class="form-control" name="incidentimage" id="incidentFile"  required>
-                                    <p class="help-block text-danger"></p>
-                                </div>
-                                <div class="form-group">
-                                    <label for="incidentFile">Upload Incident Video :</label><br>
-                                    <input type="file" class="form-control" name="incidentvideo" id="incidentFile"  required>
-                                    <p class="help-block text-danger"></p>
-                                </div>
+        </section>
 
-                                <div class="form-group">
-                                    <label for="description">Incident Description:</label>
-                                    <textarea class="form-control" name="description" id="description" rows="4" placeholder="Describe what happened in the incident..." required></textarea>
-                                    <p class="help-block text-danger"></p>
-                                </div>
-
-                                <div class="form-group">
-                                    <input type="date" class="form-control" placeholder="Date*" name="date" id="plc"  required>
-                                    <p class="help-block text-danger"></p>
-            
-                                </div>
-                                <div class="form-group">
-                                    <input type="time" class="form-control" placeholder="time *" name="time" id="plc"  required>
-                                    <p class="help-block text-danger"></p>
-            
-                                </div>
-                                <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="Current Address  *" name="plc" id="plc"  required>
-                                    <p class="help-block text-danger"></p>
-                                </div>
-                                
-                                <div class="form-group">
-                                    <button id="locButton">Get Location</button><br>
-                                   </div>
-     
-                                     <div class="form-group">
-                                         <input type="text" class="form-control" placeholder="  " name="location" id="location"  required >
-                                         <p class="help-block text-danger"></p>
-                                     </div> 
-                                
-                            </div>
-                          
-                            <div class="clearfix"></div>
-                            <div class="col-lg-12 text-center wow zoomIn" data-wow-duration="1s" data-wow-delay="600ms">
-                                <div id="success"></div>
-                                <button type="submit" class="btn btn-primary">Upload</button>
-                            </div>
-                        </div>
-                    </form>
+        <!-- 3. Where -->
+        <section class="form-section">
+            <div class="card-head">
+                <div>
+                    <h2><span class="count">3</span> Where</h2>
+                    <p>Tell us where the incident took place.</p>
                 </div>
             </div>
-        </div>
-        
-    </section>
+            <div class="card-body">
+                <div class="form-grid stack">
+                    <div class="field">
+                        <label for="plc">Place / address <span class="req">*</span></label>
+                        <input type="text" id="plc" name="plc" placeholder="Street, landmark, area" required>
+                    </div>
+                    <div class="field">
+                        <label for="location">GPS location</label>
+                        <input type="text" id="location" name="location" placeholder="Latitude, longitude" readonly>
+                        <button type="button" class="btn btn-outline" id="locButton" style="width:100%;margin-top:8px"><i class="fa fa-crosshairs"></i> Use my location</button>
+                        <div class="hint" id="locHint">Your browser will ask for permission to share your location.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+    </div>
 
+    <div class="form-actions">
+        <a class="btn btn-outline" href="/user_home/">Cancel</a>
+        <button type="submit" class="btn btn-primary btn-lg"><i class="fa fa-paper-plane"></i> Submit report</button>
+    </div>
+</form>
 
-
-    <script>
-        const locButton = document.getElementById("locButton");
-        const locInput = document.getElementById("location");
-    
-        locButton.addEventListener("click", function(event) {
-            event.preventDefault();
-            getLocation();
-        });
-    
-        function getLocation() {
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(addInput);
+<script>
+    // Show the chosen file name in each upload box
+    document.querySelectorAll('.upload input[type=file]').forEach(function (input) {
+        input.addEventListener('change', function () {
+            var box = input.closest('.upload');
+            var label = box.querySelector('span[data-default]');
+            if (input.files.length) {
+                box.classList.add('has-file');
+                label.textContent = input.files[0].name;
             } else {
-                locInput.value = "Geolocation is not supported by this browser.";
+                box.classList.remove('has-file');
+                label.textContent = label.dataset.default;
             }
+        });
+    });
+
+    // Fill in the GPS location
+    var locButton = document.getElementById('locButton');
+    var locInput = document.getElementById('location');
+    var locHint = document.getElementById('locHint');
+    locButton.addEventListener('click', function () {
+        if (!navigator.geolocation) {
+            locHint.textContent = 'Geolocation is not supported by this browser.';
+            return;
         }
-    
-        function addInput(position) {
-            locInput.value = position.coords.latitude + ", " + position.coords.longitude;
-        }
-    </script>
-    {% endblock %}
+        locHint.textContent = 'Getting your location…';
+        navigator.geolocation.getCurrentPosition(function (position) {
+            locInput.value = position.coords.latitude + ', ' + position.coords.longitude;
+            locHint.textContent = 'Location added.';
+        }, function () {
+            locHint.textContent = 'Could not get your location. Please make sure location access is allowed.';
+        });
+    });
+</script>
+{% endblock %}

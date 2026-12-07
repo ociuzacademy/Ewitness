@@ -1,466 +1,134 @@
 {% extends 'admin/admin_home.html' %}
 
+{% block title %}Police{% endblock %}
+
+{% block header %}
+<div class="crumbs"><a href="/admin_home/">Admin</a><i class="fa fa-angle-right"></i>Police</div>
+<div class="page-head-row">
+    <div>
+        <h1>Police registrations</h1>
+        <p>Approve officers before they can sign in, or revoke access at any time.</p>
+    </div>
+</div>
+{% endblock %}
+
 {% block content %}
 
-<style>
-
-    /* ==========================================
-       GENERAL
-       ========================================== */
-
-    .police-section {
-        margin-bottom: 50px;
-    }
-
-    .section-title {
-        font-size: 24px;
-        font-weight: 600;
-        margin-bottom: 20px;
-        padding: 12px 20px;
-        border-radius: 5px;
-    }
-
-    .pending-title {
-        background: #fff3cd;
-        color: #856404;
-    }
-
-    .approved-title {
-        background: #d1e7dd;
-        color: #0f5132;
-    }
-
-    .rejected-title {
-        background: #f8d7da;
-        color: #842029;
-    }
-
-
-    /* ==========================================
-       TABLE
-       ========================================== */
-
-    .police-table {
-        width: 100%;
-        border-collapse: collapse;
-        color: black;
-        background: white;
-    }
-
-    .police-table th,
-    .police-table td {
-        padding: 12px;
-        border: 1px solid #ddd;
-        vertical-align: middle;
-    }
-
-    .police-table th {
-        background: #f5f5f5;
-        text-align: center;
-        font-weight: 600;
-    }
-
-    .police-table td {
-        text-align: center;
-    }
-
-    .police-table td.address {
-        text-align: left;
-    }
-
-
-    /* ==========================================
-       BUTTONS
-       ========================================== */
-
-    .btn-action {
-        padding: 7px 15px;
-        margin: 2px;
-    }
-
-
-    /* ==========================================
-       NO DATA
-       ========================================== */
-
-    .no-data {
-        text-align: center !important;
-        padding: 25px !important;
-        color: #777;
-        font-style: italic;
-    }
-
-
-    /* ==========================================
-       RESPONSIVE
-       ========================================== */
-
-    .table-responsive {
-        overflow-x: auto;
-    }
-
-</style>
-
-
-<!-- ==========================================
-     START HEADER SECTION
-     ========================================== -->
-
-<div class="page-header">
-
-    <div class="overlay">
-
-        <div class="container">
-
-            <div class="row">
-
-                <div class="col-md-12">
-
-                    <h1>Police Details</h1>
-
-                </div>
-
-            </div>
-
+<!-- Pending -->
+<div class="card" id="pending">
+    <div class="card-head">
+        <div>
+            <h2><span class="badge badge-amber">Pending</span> Awaiting review <span class="count">{{ pending|length }}</span></h2>
+            <p>New police station registrations</p>
         </div>
-
     </div>
-
+    <div class="table-wrap">
+        <table class="data">
+            <thead>
+                <tr><th>#</th><th>Police station</th><th>Username</th><th>Phone</th><th>Address</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for x in pending %}
+                <tr>
+                    <td class="num">{{ forloop.counter }}</td>
+                    <td>
+                        <div class="person">
+                            <div class="avatar">{{ x.name|first }}</div>
+                            <div><span class="strong" style="color:var(--ink);font-weight:600">{{ x.name }}</span><span class="sub">{{ x.email }}</span></div>
+                        </div>
+                    </td>
+                    <td>{{ x.uname }}</td>
+                    <td>{{ x.phn }}</td>
+                    <td class="wrap">{{ x.adrs }}</td>
+                    <td class="actions">
+                        <a href="/admin_approve_police/?id={{ x.id }}" class="btn btn-success"><i class="fa fa-check"></i> Approve</a>
+                        <a href="/admin_reject_police/?id={{ x.id }}" class="btn btn-danger-soft"
+                           onclick="return confirm('Reject {{ x.name|escapejs }}?')"><i class="fa fa-times"></i> Reject</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="empty"><i class="fa fa-check-circle"></i><b>All caught up</b>No police registrations are waiting for review.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 
-<!-- ==========================================
-     END HEADER SECTION
-     ========================================== -->
-
-
-<!-- ==========================================
-     START POLICE SECTION
-     ========================================== -->
-
-<section id="portfolio" class="portfolio-section-1">
-
-    <div class="container">
-
-        <div class="row">
-
-            <div class="col-md-12">
-
-
-                <!-- ==========================================
-                     1. PENDING POLICE
-                     ========================================== -->
-
-                <div class="police-section">
-
-                    <div class="section-title pending-title">
-                        Pending Police
-                    </div>
-
-
-                    <div class="table-responsive">
-
-                        <table class="police-table">
-
-                            <thead>
-
-                                <tr>
-
-                                    <th>Sl.No.</th>
-                                    <th>Name</th>
-                                    <th>E-mail</th>
-                                    <th>Username</th>
-                                    <th>Phone Number</th>
-                                    <th>Address</th>
-                                    <th>Approve</th>
-                                    <th>Reject</th>
-
-                                </tr>
-
-                            </thead>
-
-
-                            <tbody>
-
-                                {% for x in pending %}
-
-                                <tr>
-
-                                    <td>
-                                        {{ forloop.counter }}
-                                    </td>
-
-                                    <td>
-                                        {{ x.name }}
-                                    </td>
-
-                                    <td>
-                                        {{ x.email }}
-                                    </td>
-
-                                    <td>
-                                        {{ x.uname }}
-                                    </td>
-
-                                    <td>
-                                        {{ x.phn }}
-                                    </td>
-
-                                    <td class="address">
-                                        {{ x.adrs }}
-                                    </td>
-
-                                    <td>
-
-                                        <a href="/admin_approve_police/?id={{ x.id }}"
-                                           class="btn btn-primary btn-action">
-
-                                            Approve
-
-                                        </a>
-
-                                    </td>
-
-                                    <td>
-
-                                        <a href="/admin_reject_police/?id={{ x.id }}"
-                                           class="btn btn-danger btn-action">
-
-                                            Reject
-
-                                        </a>
-
-                                    </td>
-
-                                </tr>
-
-                                {% empty %}
-
-                                <tr>
-
-                                    <td colspan="8" class="no-data">
-
-                                        No pending police registrations.
-
-                                    </td>
-
-                                </tr>
-
-                                {% endfor %}
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                </div>
-
-
-                <!-- ==========================================
-                     2. APPROVED POLICE
-                     ========================================== -->
-
-                <div class="police-section">
-
-                    <div class="section-title approved-title">
-                        Approved Police
-                    </div>
-
-
-                    <div class="table-responsive">
-
-                        <table class="police-table">
-
-                            <thead>
-
-                                <tr>
-
-                                    <th>Sl.No.</th>
-                                    <th>Name</th>
-                                    <th>E-mail</th>
-                                    <th>Username</th>
-                                    <th>Phone Number</th>
-                                    <th>Address</th>
-                                    <th>Action</th>
-
-                                </tr>
-
-                            </thead>
-
-
-                            <tbody>
-
-                                {% for x in approved %}
-
-                                <tr>
-
-                                    <td>
-                                        {{ forloop.counter }}
-                                    </td>
-
-                                    <td>
-                                        {{ x.name }}
-                                    </td>
-
-                                    <td>
-                                        {{ x.email }}
-                                    </td>
-
-                                    <td>
-                                        {{ x.uname }}
-                                    </td>
-
-                                    <td>
-                                        {{ x.phn }}
-                                    </td>
-
-                                    <td class="address">
-                                        {{ x.adrs }}
-                                    </td>
-
-                                    <td>
-
-                                        <a href="/admin_reject_police/?id={{ x.id }}"
-                                           class="btn btn-primary btn-action">
-
-                                            Reject
-
-                                        </a>
-                                    </td>
-                                </tr>
-
-                                {% empty %}
-
-                                <tr>
-
-                                    <td colspan="7" class="no-data">
-
-                                        No approved police officers.
-
-                                    </td>
-
-                                </tr>
-
-                                {% endfor %}
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                </div>
-
-
-                <!-- ==========================================
-                     3. REJECTED POLICE
-                     ========================================== -->
-
-                <div class="police-section">
-
-                    <div class="section-title rejected-title">
-                        Rejected Police
-                    </div>
-
-
-                    <div class="table-responsive">
-
-                        <table class="police-table">
-
-                            <thead>
-
-                                <tr>
-
-                                    <th>Sl.No.</th>
-                                    <th>Name</th>
-                                    <th>E-mail</th>
-                                    <th>Username</th>
-                                    <th>Phone Number</th>
-                                    <th>Address</th>
-                                    <th>Action</th>
-
-                                </tr>
-
-                            </thead>
-
-
-                            <tbody>
-
-                                {% for x in rejected %}
-
-                                <tr>
-
-                                    <td>
-                                        {{ forloop.counter }}
-                                    </td>
-
-                                    <td>
-                                        {{ x.name }}
-                                    </td>
-
-                                    <td>
-                                        {{ x.email }}
-                                    </td>
-
-                                    <td>
-                                        {{ x.uname }}
-                                    </td>
-
-                                    <td>
-                                        {{ x.phn }}
-                                    </td>
-
-                                    <td class="address">
-                                        {{ x.adrs }}
-                                    </td>
-
-                                    <td>
-
-                                        <a href="/admin_approve_police/?id={{ x.id }}"
-                                           class="btn btn-success btn-action">
-
-                                            Reapprove
-
-                                        </a>
-
-                                    </td>
-
-                                </tr>
-
-                                {% empty %}
-
-                                <tr>
-
-                                    <td colspan="7" class="no-data">
-
-                                        No rejected police registrations.
-
-                                    </td>
-
-                                </tr>
-
-                                {% endfor %}
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                </div>
-
-
-            </div>
-
+<!-- Approved -->
+<div class="card" id="approved">
+    <div class="card-head">
+        <div>
+            <h2><span class="badge badge-green">Approved</span> Active officers <span class="count">{{ approved|length }}</span></h2>
+            <p>These stations can sign in and handle incidents</p>
         </div>
-
     </div>
+    <div class="table-wrap">
+        <table class="data">
+            <thead>
+                <tr><th>#</th><th>Police station</th><th>Username</th><th>Phone</th><th>Address</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for x in approved %}
+                <tr>
+                    <td class="num">{{ forloop.counter }}</td>
+                    <td>
+                        <div class="person">
+                            <div class="avatar" style="background:var(--green-soft);color:var(--green)">{{ x.name|first }}</div>
+                            <div><span style="color:var(--ink);font-weight:600">{{ x.name }}</span><span class="sub">{{ x.email }}</span></div>
+                        </div>
+                    </td>
+                    <td>{{ x.uname }}</td>
+                    <td>{{ x.phn }}</td>
+                    <td class="wrap">{{ x.adrs }}</td>
+                    <td class="actions">
+                        <a href="/admin_reject_police/?id={{ x.id }}" class="btn btn-danger-soft"
+                           onclick="return confirm('Revoke access for {{ x.name|escapejs }}?')"><i class="fa fa-ban"></i> Revoke</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="empty"><i class="fa fa-shield"></i><b>No approved officers yet</b>Approve a pending registration to see it here.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 
-</section>
-
-<!-- ==========================================
-     END POLICE SECTION
-     ========================================== -->
-
+<!-- Rejected -->
+<div class="card" id="rejected">
+    <div class="card-head">
+        <div>
+            <h2><span class="badge badge-red">Rejected</span> Rejected registrations <span class="count">{{ rejected|length }}</span></h2>
+            <p>These stations cannot sign in</p>
+        </div>
+    </div>
+    <div class="table-wrap">
+        <table class="data">
+            <thead>
+                <tr><th>#</th><th>Police station</th><th>Username</th><th>Phone</th><th>Address</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for x in rejected %}
+                <tr>
+                    <td class="num">{{ forloop.counter }}</td>
+                    <td>
+                        <div class="person">
+                            <div class="avatar" style="background:var(--red-soft);color:var(--brand-dark)">{{ x.name|first }}</div>
+                            <div><span style="color:var(--ink);font-weight:600">{{ x.name }}</span><span class="sub">{{ x.email }}</span></div>
+                        </div>
+                    </td>
+                    <td>{{ x.uname }}</td>
+                    <td>{{ x.phn }}</td>
+                    <td class="wrap">{{ x.adrs }}</td>
+                    <td class="actions">
+                        <a href="/admin_approve_police/?id={{ x.id }}" class="btn btn-outline"><i class="fa fa-undo"></i> Reapprove</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="empty"><i class="fa fa-inbox"></i><b>No rejected registrations</b></td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 
 {% endblock %}

@@ -1,76 +1,42 @@
 {% extends 'police/police_home.html' %}
-{% block content %}
-        <!-- Start Header Section -->
-        <div class="page-header">
-            <div class="overlay">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <h1>Hospital Confirmation</h1>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Header Section -->
-        
-        
-        
-        
-        
-        <!-- Start Portfolio Section -->
-        <section id="portfolio" class="portfolio-section-1">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        
-                        <!-- Start Portfolio items -->
-                        <div class="container-fluid py-5">
-                            <div class="container">
-                                <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
-                                    <h1 class="text-primary mb-5"><span class="fw-light text-dark"></span></h1>
-                                </div>
-                                <div class="row g-25">
-                                    <div class="col-lg-30 wow fadeIn" data-wow-delay="0.1s">
-                                        <div class="wow fadeIn" data-wow-delay="0.3s">
-                                            <form action="" method="post">
-                                                {% csrf_token %}
-                                                <table class="table" border="1" style="color: black;">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Sl.No.</th>                                                       
-                                                            <th>Hospital Name</th>
-                                                            <th>Contact Number</th>
-                                                            <th>Address</th>
-                                                             <th>Report</th> 
-                                                             <!-- <th></th>  -->
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        {% for x in data %}
-                                                        <tr>
-                                                            <td>{{forloop.counter}}</td>
-                                            
-                                                            <td>{{x.hospital_id.name}}</td>
-                                                            <td>{{x.hospital_id.phn}}</td>
-                                                            <td>{{x.hospital_id.adrs}}</td>
-                                                            <td>{{x.status}}</td>
-                                                           
-                                                        </tr>
-                                                        {% endfor %}
-                                                    </tbody>
-                                                </table>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- End Portfolio items -->
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- End Portfolio Section -->
 
+{% block title %}Hospital confirmations{% endblock %}
+
+{% block header %}
+<div class="crumbs"><a href="/police_home/">Police</a><i class="fa fa-angle-right"></i>Hospitals<i class="fa fa-angle-right"></i>Confirmations</div>
+<div class="page-head-row">
+    <div>
+        <h1>Hospital confirmations</h1>
+        <p>Hospitals you informed whose notification has been confirmed.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-head">
+        <h2>Confirmed <span class="count">{{ data|length }}</span></h2>
+    </div>
+    <div class="table-wrap">
+        <table class="data">
+            <thead>
+                <tr><th>#</th><th>Case no.</th><th>Hospital</th><th>Contact</th><th>Date &amp; time</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                {% for x in data %}
+                <tr>
+                    <td class="num">{{ forloop.counter }}</td>
+                    <td><span class="code">{{ x.case_number|default:"—" }}</span></td>
+                    <td class="wrap"><span style="color:var(--ink);font-weight:600">{{ x.hospital_id.name }}</span><span class="sub">{{ x.hospital_id.adrs }}</span></td>
+                    <td style="white-space:nowrap"><i class="fa fa-phone" style="color:var(--muted)"></i> {{ x.hospital_id.phn }}</td>
+                    <td style="white-space:nowrap">{{ x.date }}<span class="sub">{{ x.time }}</span></td>
+                    <td><span class="badge badge-green">{{ x.status|capfirst }}</span></td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="6" class="empty"><i class="fa fa-check-square-o"></i><b>No confirmations yet</b>Hospitals you inform appear here once the admin confirms them.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}

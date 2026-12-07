@@ -20,7 +20,7 @@ def user_register(request):
         adrs=request.POST.get('adrs')
         phn=request.POST.get('phn')
         tbl_register(name=name,uname=uname,email=email,pswd=pswd,adrs=adrs,phn=phn,utype='user',status = 'pending').save()
-        return render(request,'index.html')
+        return render(request,'user_register.html',{'registered': True})
     else:
         return render(request,'user_register.html')
 
@@ -47,39 +47,43 @@ def police_register(request):
             status='pending'
         )
 
-        return render(request, 'index.html')
+        return render(request, 'police_register.html', {'registered': True})
 
     return render(request, 'police_register.html')
 
 
 def login(request):
     if request.method == "POST":
-        pswd = request.POST['pswd']
-        email = request.POST['email']
-        var = tbl_register.objects.all().filter(pswd=pswd, email=email, utype='user')
-        var2 = tbl_register.objects.all().filter(pswd=pswd, email=email, utype='police',status='approved')
-        var3= tbl_register.objects.all().filter(pswd=pswd, email=email, utype='admin')
+        pswd = request.POST.get('pswd', '')
+        email = request.POST.get('email', '').strip()
+        account = tbl_register.objects.filter(pswd=pswd, email=email).first()
 
-        if var:
-            for x in var:
-                request.session['id'] = x.id
-            return render(request, 'user/user_home.html')
-        if var2:
-            for x in var2:
-                request.session['id'] = x.id
-            return render(request, 'police/police_home.html')
-        
-        elif var3:
-            for x in var3:
-                request.session['id'] = x.id
-            return render(request, 'admin/admin_home.html')
+        if account and account.utype == 'user':
+            request.session['id'] = account.id
+            return redirect('/user_home/')
+        if account and account.utype == 'admin':
+            request.session['id'] = account.id
+            return redirect('/admin_home/')
+        if account and account.utype == 'police':
+            if account.status == 'approved':
+                request.session['id'] = account.id
+                return redirect('/police_home/')
+            if account.status == 'rejected':
+                error = 'This police station registration was rejected.'
+                detail = ' Please contact the administrator.'
+            else:
+                error = 'Your station is waiting for approval.'
+                detail = ' You can sign in once an administrator approves it.'
+            return render(request, 'login.html', {'error': error, 'error_detail': detail, 'email': email})
 
-        else:
-            txt = """<script>alert("Invalid user Credentials....");window.location='/';</script>"""
-            return HttpResponse(txt) 
+        return render(request, 'login.html', {
+            'error': 'Incorrect email or password.',
+            'error_detail': ' Please check your details and try again.',
+            'email': email,
+        })
     else:
         return render(request, "login.html")
-    
+
 
 
 def logout(request):
@@ -97,7 +101,18 @@ def logout(request):
 #----------------admin------------------------
 
 def admin_home(request):
-    return render(request,'admin/admin_home.html')
+    police = tbl_register.objects.filter(utype='police')
+    context = {
+        'pending_police': police.filter(status='pending').count(),
+        'approved_police': police.filter(status='approved').count(),
+        'user_count': tbl_register.objects.filter(utype='user').count(),
+        'hospital_count': tbl_hospital.objects.count(),
+        'pending_info': tbl_information.objects.filter(status='pending').count(),
+        'confirmed_info': tbl_information.objects.filter(status='confirmed').count(),
+        'active_cases': tbl_case.objects.filter(status='Active').count(),
+        'closed_cases': tbl_case.objects.filter(status='closed').count(),
+    }
+    return render(request,'admin/admin_home.html',context)
 
 
 
@@ -164,7 +179,7 @@ def admin_add_hospital(request):
         adrs=request.POST.get('adrs')
         phn=request.POST.get('phn')
         tbl_hospital(name=name,pincode=pincode,description=description,hours=hours,adrs=adrs,phn=phn).save()
-        return render(request,'admin/admin_home.html')
+        return redirect('/admin_home/')
     else:
         return render(request,'admin/admin_add_hospital.html')
 
@@ -233,7 +248,7 @@ def admin_update_condition(request):
         tbl_report(police_id=pid, information_id=hid,report=report,status='pending').save()
         hid.info_status = 'start'
         hid.save()
-        return render(request, 'admin/admin_home.html')
+        return redirect('/admin_home/')
     else:
         id=request.GET['id']
         data = tbl_information.objects.get(id=id)
@@ -264,8 +279,26 @@ def admin_view_feedback(request):
 
 
 
+def _user_dashboard_context(request, **extra):
+    user_id = request.session.get('id')
+    incidents = tbl_incident.objects.filter(user_id=user_id)
+    cases = tbl_case.objects.filter(user_id=user_id)
+    user = tbl_register.objects.filter(id=user_id).first()
+    context = {
+        'user_name': user.name if user else '',
+        'incident_count': incidents.count(),
+        'pending_count': incidents.filter(status__iexact='pending').count(),
+        'verified_count': incidents.filter(status__iexact='verified').count(),
+        'active_cases': cases.filter(status__iexact='active').count(),
+        'closed_cases': cases.filter(status__iexact='closed').count(),
+        'recent': incidents.order_by('-id')[:5],
+    }
+    context.update(extra)
+    return context
+
+
 def user_home(request):
-    return render(request,'user/user_home.html')
+    return render(request,'user/user_home.html',_user_dashboard_context(request))
 
 
 
@@ -328,10 +361,11 @@ def user_add_incident(request):
             status='pending',
             incident_status='pending'
         ).save()
-        return render(request, 'user/user_home.html', {
-            'ai_category': ai_category,
-            'ai_confidence': ai_confidence
-        })
+        return render(request, 'user/user_home.html', _user_dashboard_context(
+            request,
+            ai_category=ai_category,
+            ai_confidence=ai_confidence,
+        ))
     else:
         return render(request,'user/user_add_incident.html')
 
@@ -380,7 +414,7 @@ def user_add_feedback(request):
         uid = tbl_register.objects.get(id=user_id)
         pid = tbl_register.objects.get(id=police_id)
         tbl_feedback(user_id=uid, police_id=pid,report=report).save()
-        return render(request, 'user/user_home.html')
+        return render(request, 'user/user_home.html', _user_dashboard_context(request, feedback_sent=True))
     else:
         id=request.GET['id']
         data=tbl_register.objects.get(id=id)
@@ -407,8 +441,28 @@ def user_search_patient_condition(request):
 
 
 
+def _police_dashboard_context(request, **extra):
+    police_id = request.session.get('id')
+    station = tbl_register.objects.filter(id=police_id).first()
+    new_reports = tbl_incident.objects.filter(status='pending')
+    cases = tbl_case.objects.filter(police_id=police_id)
+    context = {
+        'station_name': station.name if station else '',
+        'new_reports': new_reports.count(),
+        'latest': new_reports.order_by('-id')[:5],
+        'verified_open': tbl_incident.objects.filter(
+            police_id=police_id, status='verified', incident_status__in=['pending', 'Active']
+        ).count(),
+        'active_cases': cases.filter(status='Active').count(),
+        'closed_cases': cases.filter(status='closed').count(),
+        'patient_updates': tbl_report.objects.filter(police_id=police_id, status='pending').count(),
+    }
+    context.update(extra)
+    return context
+
+
 def police_home(request):
-    return render(request,'police/police_home.html')
+    return render(request,'police/police_home.html',_police_dashboard_context(request))
 
 
 
@@ -493,7 +547,8 @@ def police_add_report(request):
         iid = tbl_incident.objects.get(id=incident_id)
         tbl_case(police_id=pid, user_id=uid, incident_id=iid, report=report, status='Active').save()
         tbl_incident.objects.all().filter(id=incident_id,police_id=pid).update(incident_status='Active')
-        return render(request, 'police/police_home.html')
+        return render(request, 'police/police_home.html', _police_dashboard_context(
+            request, notice='Report filed. The case is now active.'))
     else:
         id = request.GET.get('id')
         print('id....', id)
@@ -561,7 +616,8 @@ def police_inform_hospital(request):
         pid = tbl_register.objects.get(id=police_id)
         hid = tbl_hospital.objects.get(id=hospital_id)
         tbl_information(police_id=pid,case_number=case_number, hospital_id=hid,time=time,date=date,adrs=adrs,description=description,status='pending',info_status='pending').save()
-        return render(request, 'police/police_home.html')
+        return render(request, 'police/police_home.html', _police_dashboard_context(
+            request, notice=f'{hid.name} has been informed. Waiting for admin confirmation.'))
     else:
         id=request.GET['id']
         data = tbl_hospital.objects.get(id=id)

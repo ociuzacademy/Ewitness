@@ -1,87 +1,40 @@
 {% extends 'user/user_home.html' %}
-{% block content%}
 
-        
-        <!-- Start Header Section -->
-        <div class="page-header">
-            <div class="overlay">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <h1>Profile</h1>
-                        </div>
-                    </div>
-                </div>
-            </div>
+{% block title %}My profile{% endblock %}
+
+{% block header %}
+<div class="crumbs"><a href="/user_home/">Home</a><i class="fa fa-angle-right"></i>Profile</div>
+<div class="page-head-row">
+    <div>
+        <h1>My profile</h1>
+        <p>Your account details. The police use them to contact you about your reports.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+{% for i in data %}
+<div class="card form-card">
+    <div class="profile-hero">
+        <div class="avatar">{{ i.name|first }}</div>
+        <div style="flex:1">
+            <h2>{{ i.name }}</h2>
+            <span class="sub">@{{ i.uname }}</span>
         </div>
-        <!-- End Header Section -->
-        
-        
-        
-        
-        
-        
-
-        
-        <!-- Start Contact Us Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="section-title text-center wow fadeInDown" data-wow-duration="2s" data-wow-delay="50ms">
-                        <h2> Profile</h2>
-                        <!-- <p>User Registeration</p> -->
-                    </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-lg-12">
-                    <form name="sentMessage" action = "" method='post' id="contactForm" novalidate>
-                        {% csrf_token %}
-                        {% for i in data%}
-                        <div class="row">
-                            <div class="col-md-6 wow fadeInLeft" data-wow-duration="2s" data-wow-delay="600ms">
-                                <div class="form-group">
-                                    <input type="text" class="form-control" placeholder="Your Name *" value="{{i.name}}" name="name" id="name" required data-validation-required-message="Please enter your name." disabled>
-                                    <p class="help-block text-danger"></p>
-                                </div>
-                                <div class="form-group">
-                                    <input type="email" class="form-control" placeholder="Your Email *" value="{{i.email}}" name = "email" id="email" required data-validation-required-message="Please enter your email address." disabled>
-                                    <p class="help-block text-danger"></p>
-                                </div>
-                                <div class="form-group">
-                                    <input type="tel" class="form-control" placeholder="Your Phone *" value="{{i.phn}}"  name="phn" id="phone" required data-validation-required-message="Please enter your phone number." disabled>
-                                    <p class="help-block text-danger"></p>
-                                </div>
-                                <div class="form-group">
-                                    <input type="password" class="form-control" placeholder="Password *" value="{{i.pswd}}" name="pswd" id="name" required data-validation-required-message="Please enter your name." disabled>
-                                    <p class="help-block text-danger"></p>
-                                </div>
-
-                                <div class="form-group">
-                                    <input type="username" class="form-control" placeholder="User Name *" value="{{i.uname}}" name="uname" id="name" required data-validation-required-message="Please enter your name." disabled>
-                                    <p class="help-block text-danger"></p>
-                                </div>
-
-                                <div class="form-group">
-                                    <input type="address" class="form-control" placeholder="Address *" name="adrs" value="{{i.adrs}}" id="name" required data-validation-required-message="Please enter your name." disabled>
-                                    <p class="help-block text-danger"></p>
-                                </div>
-                                
-                            </div>
-                          
-                            <div class="clearfix"></div>
-                            <div class="col-lg-12 text-center wow zoomIn" data-wow-duration="1s" data-wow-delay="600ms">
-                                <div id="success"></div>
-                                <td><a href="/user_edit_profile/?id={{i.id}}" class="btn btn-primary w-55 py-6">Edit</a></td>
-                                <!-- <button type="submit" class="btn btn-primary">Edit</button> -->
-                            </div>
-                        </div>
-                    {% endfor %}
-                    </form>
-                </div>
-            </div>
-        </div>
-        
-    </section>
-    {% endblock %}
+        <a href="/user_edit_profile/" class="btn btn-primary"><i class="fa fa-pencil"></i> Edit profile</a>
+    </div>
+    <div class="card-body">
+        <dl class="info-list" style="margin:0">
+            <div><dt>Full name</dt><dd>{{ i.name }}</dd></div>
+            <div><dt>Username</dt><dd>{{ i.uname|default:"—" }}</dd></div>
+            <div><dt>Email</dt><dd>{{ i.email }}</dd></div>
+            <div><dt>Phone</dt><dd>{{ i.phn }}</dd></div>
+            <div style="grid-column:1/-1"><dt>Address</dt><dd>{{ i.adrs|default:"—" }}</dd></div>
+            <div><dt>Password</dt><dd>••••••••</dd></div>
+        </dl>
+    </div>
+</div>
+{% empty %}
+<div class="card"><div class="empty"><i class="fa fa-user"></i><b>Profile not found</b>Please <a href="/login/">sign in</a> again.</div></div>
+{% endfor %}
+{% endblock %}

@@ -1,87 +1,46 @@
 {% extends 'admin/admin_home.html' %}
-{% block content %}
-        <!-- Start Header Section -->
-        <div class="page-header">
-            <div class="overlay">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <h1>Hospital Details</h1>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Header Section -->
-        
-        
-        
-        
-        
-        <!-- Start Portfolio Section -->
-        <section id="portfolio" class="portfolio-section-1">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        
-                        <!-- Start Portfolio items -->
-                        <div class="container-fluid py-5">
-                            <div class="container">
-                                <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
-                                    <h1 class="text-primary mb-5"><span class="fw-light text-dark"></span></h1>
-                                </div>
-                                <div class="row g-25">
-                                    <div class="col-lg-30 wow fadeIn" data-wow-delay="0.1s">
-                                        <div class="wow fadeIn" data-wow-delay="0.3s">
-                                            <form action="" method="post">
-                                                {% csrf_token %}
-                                                <table class="table" border="1" style="color: black;">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Sl.No.</th>
-                                                            <th>Police station</th>
-                                                            <th>Contact Number</th>
-                                                            <th>Incident Location     </th>                                                         
-                                                            <th>Hospital Name</th>
-                                                            <th>Contact Number</th>
-                                                             <th>Time</th>
-                                                             <th>Date</th>
-                                                             <th>Case Number</th>
-                                                             <th>Description</th> 
-                                                             <!-- <th></th>  -->
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        {% for x in data %}
-                                                        <tr>
-                                                            <td>{{forloop.counter}}</td>
-                                                            <td>{{x.police_id.name}}</td>
-                                                            <td>{{x.police_id.phn}}</td>
-                                                            <td>{{x.adrs}}</td>
-                                                            <td>{{x.hospital_id.name}}</td>
-                                                            <td>{{x.hospital_id.phn}}</td>
-                                                            <td>{{x.time}}</td>
-                                                            <td>{{x.date}}</td>
-                                                            <td>{{x.case_number}}</td>
-                                                            <td>{{x.description}}</td>
-                                                            <td><a href="/admin_update_condition/?id={{x.id}}" class="btn btn-primary w-55 py-6">updation</a></td>
-                                                            <!-- <td><a href="/admin_delete_hospital/?id={{x.id}}" class="btn btn-primary w-55 py-6"></a></td> -->
-                                                           
-                                                        </tr>
-                                                        {% endfor %}
-                                                    </tbody>
-                                                </table>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- End Portfolio items -->
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- End Portfolio Section -->
 
+{% block title %}Patient updates{% endblock %}
+
+{% block header %}
+<div class="crumbs"><a href="/admin_home/">Admin</a><i class="fa fa-angle-right"></i>Hospitals<i class="fa fa-angle-right"></i>Patient updates</div>
+<div class="page-head-row">
+    <div>
+        <h1>Patient updates</h1>
+        <p>Confirmed hospital cases. Send the police a report on the patient's condition.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-head">
+        <h2>Confirmed cases <span class="count">{{ data|length }}</span></h2>
+    </div>
+    <div class="table-wrap">
+        <table class="data">
+            <thead>
+                <tr><th>#</th><th>Case no.</th><th>Police station</th><th>Hospital</th><th>Date &amp; time</th><th>Incident location</th><th>Description</th><th></th></tr>
+            </thead>
+            <tbody>
+                {% for x in data %}
+                <tr>
+                    <td class="num">{{ forloop.counter }}</td>
+                    <td><span class="code">{{ x.case_number|default:"—" }}</span></td>
+                    <td><span style="color:var(--ink);font-weight:600">{{ x.police_id.name }}</span><span class="sub">{{ x.police_id.phn }}</span></td>
+                    <td><span style="color:var(--ink);font-weight:600">{{ x.hospital_id.name }}</span><span class="sub">{{ x.hospital_id.phn }}</span></td>
+                    <td style="white-space:nowrap">{{ x.date }}<span class="sub">{{ x.time }}</span></td>
+                    <td class="wrap">{{ x.adrs }}</td>
+                    <td class="wrap">{{ x.description }}</td>
+                    <td class="actions">
+                        <a href="/admin_update_condition/?id={{ x.id }}" class="btn btn-primary"><i class="fa fa-heartbeat"></i> Send update</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="8" class="empty"><i class="fa fa-heartbeat"></i><b>No confirmed cases</b>Confirm pending hospital information first.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}

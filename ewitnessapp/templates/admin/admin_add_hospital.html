@@ -1,92 +1,57 @@
 {% extends 'admin/admin_home.html' %}
+
+{% block title %}Add hospital{% endblock %}
+
+{% block header %}
+<div class="crumbs"><a href="/admin_home/">Admin</a><i class="fa fa-angle-right"></i><a href="/admin_view_hospital/">Hospitals</a><i class="fa fa-angle-right"></i>Add</div>
+<div class="page-head-row">
+    <div>
+        <h1>Add hospital</h1>
+        <p>Register a hospital so that police can notify it about incidents.</p>
+    </div>
+</div>
+{% endblock %}
+
 {% block content %}
-
-
-<!-- Start Header Section -->
-<div class="page-header">
-    <div class="overlay">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12">
-                    <h1>Hospital</h1>
-                </div>
+<form class="card form-card" action="/admin_add_hospital/" method="post">
+    {% csrf_token %}
+    <div class="card-head">
+        <div>
+            <h2><i class="fa fa-hospital-o" style="color:var(--brand)"></i> Hospital details</h2>
+            <p>Fields marked <span style="color:var(--brand)">*</span> are required.</p>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="form-grid">
+            <div class="field full">
+                <label for="name">Hospital name <span class="req">*</span></label>
+                <input type="text" id="name" name="name" placeholder="e.g. City General Hospital" required>
+            </div>
+            <div class="field">
+                <label for="phn">Contact number <span class="req">*</span></label>
+                <input type="tel" id="phn" name="phn" placeholder="Phone number" required>
+            </div>
+            <div class="field">
+                <label for="pincode">Pincode <span class="req">*</span></label>
+                <input type="text" id="pincode" name="pincode" placeholder="Postal code" required>
+            </div>
+            <div class="field full">
+                <label for="adrs">Address <span class="req">*</span></label>
+                <input type="text" id="adrs" name="adrs" placeholder="Street, area, city" required>
+            </div>
+            <div class="field full">
+                <label for="hours">Working hours <span class="req">*</span></label>
+                <input type="text" id="hours" name="hours" placeholder="e.g. 24 hours / 8 AM – 10 PM" required>
+            </div>
+            <div class="field full">
+                <label for="description">Description <span class="req">*</span></label>
+                <textarea id="description" name="description" placeholder="Departments, emergency facilities, notes…" required></textarea>
             </div>
         </div>
     </div>
-</div>
-<!-- End Header Section -->
-
-
-
-
-
-
-
-
-<!-- Start Contact Us Section -->
-<section id="contact" class="contact">
-<div class="container">
-    <div class="row">
-        <div class="col-lg-12">
-            <div class="section-title text-center wow fadeInDown" data-wow-duration="2s" data-wow-delay="50ms">
-                <h2>Hospital Registration</h2>
-                <!-- <p>Duis aute irure dolor in reprehenderit in voluptate</p> -->
-            </div>
-        </div>
+    <div class="form-actions">
+        <a class="btn btn-outline" href="/admin_view_hospital/">Cancel</a>
+        <button type="submit" class="btn btn-primary"><i class="fa fa-check"></i> Save hospital</button>
     </div>
-    <div class="row">
-        <div class="col-lg-12">
-            <form name="sentMessage" action = "/admin_add_hospital/" method='post' id="contactForm" novalidate>
-                {% csrf_token %}
-                <div class="row">
-                    <div class="col-md-6 wow fadeInLeft" data-wow-duration="2s" data-wow-delay="600ms">
-                        <div class="form-group">
-                            <input type="text" class="form-control" placeholder="Hospital Name *" name="name" id="name" required data-validation-required-message="Please enter your name.">
-                            <p class="help-block text-danger"></p>
-                        </div>
-        
-                        <div class="form-group">
-                            <input type="tel" class="form-control" placeholder="Contact Number *"  name="phn" id="phone" required data-validation-required-message="Please enter your phone number.">
-                            <p class="help-block text-danger"></p>
-                        </div>
-        
-
-                
-
-                        <div class="form-group">
-                            <input type="address" class="form-control" placeholder="Address *" name="adrs" id="name" required data-validation-required-message="Please enter your name.">
-                            <p class="help-block text-danger"></p>
-                        </div>
-                        <div class="form-group">
-                            <input type="address" class="form-control" placeholder="pincode *" name="pincode" id="name" required data-validation-required-message="Please enter your name.">
-                            <p class="help-block text-danger"></p>
-                        </div>
-                        <div class="form-group">
-                            <input type="text" class="form-control" placeholder="hours *" name="hours" id="name" required data-validation-required-message="Please enter your name.">
-                            <p class="help-block text-danger"></p>
-                        </div>
-
-                        <div class="form-group">
-                            <textarea class="form-control" placeholder="Description *" name="description" id="report" required data-validation-required-message="Please enter your report."></textarea>
-                            <p class="help-block text-danger"></p>
-                        </div>
-                        
-                        
-
-
-
-                    </div>
-                  
-                    <div class="clearfix"></div>
-                    <div class="col-lg-12 text-center wow zoomIn" data-wow-duration="1s" data-wow-delay="600ms">
-                        <div id="success"></div>
-                        <button type="submit" class="btn btn-primary">Submit</button>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-
-</section>
+</form>
 {% endblock %}

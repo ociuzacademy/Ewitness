@@ -1,78 +1,45 @@
 {% extends 'admin/admin_home.html' %}
-{% block content %}
-        <!-- Start Header Section -->
-        <div class="page-header">
-            <div class="overlay">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <h1>FeedBacks</h1>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- End Header Section -->
-        
-        
-        
-        
-        
-        <!-- Start Portfolio Section -->
-        <section id="portfolio" class="portfolio-section-1">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-12">
-                        
-                        <!-- Start Portfolio items -->
-                        <div class="container-fluid py-5">
-                            <div class="container">
-                                <div class="mx-auto text-center wow fadeIn" data-wow-delay="0.1s" style="max-width: 600px;">
-                                    <h1 class="text-primary mb-5"><span class="fw-light text-dark"></span></h1>
-                                </div>
-                                <div class="row g-25">
-                                    <div class="col-lg-30 wow fadeIn" data-wow-delay="0.1s">
-                                        <div class="wow fadeIn" data-wow-delay="0.3s">
-                                            <form action="" method="post">
-                                                {% csrf_token %}
-                                                <table class="table" border="1" style="color: black;">
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Sl.No.</th>
-                                                            <th>Name       </th>
-                                                            <th>E-mail      </th>
-                                                            <th>Police Station </th>
-                                                             <th>Address</th>
-                                                             <th>FeedBack</th>
-                                                
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        {% for x in data %}
-                                                        <tr>
-                                                            <td>{{forloop.counter}}</td>
-                                                            <td>{{x.user_id.name}}</td>
-                                                            <td>{{x.user_id.email}}</td>
-                                                            <td>{{x.police_id.name}}</td>
-                                                            <td>{{x.police_id.adrs}}</td>
-                                                            <td>{{x.report}}</td>
-                                                            <!-- <td><a href="" class="btn btn-primary w-55 py-6">Message</a></td> -->
-                                                           
-                                                        </tr>
-                                                        {% endfor %}
-                                                    </tbody>
-                                                </table>
-                                            </form>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- End Portfolio items -->
-                    </div>
-                </div>
-            </div>
-        </section>
-        <!-- End Portfolio Section -->
 
+{% block title %}Feedback{% endblock %}
+
+{% block header %}
+<div class="crumbs"><a href="/admin_home/">Admin</a><i class="fa fa-angle-right"></i>Feedback</div>
+<div class="page-head-row">
+    <div>
+        <h1>Feedback</h1>
+        <p>What citizens said about how police stations handled their cases.</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-head">
+        <h2>All feedback <span class="count">{{ data|length }}</span></h2>
+    </div>
+    <div class="table-wrap">
+        <table class="data">
+            <thead>
+                <tr><th>#</th><th>From</th><th>About police station</th><th>Feedback</th></tr>
+            </thead>
+            <tbody>
+                {% for x in data %}
+                <tr>
+                    <td class="num">{{ forloop.counter }}</td>
+                    <td>
+                        <div class="person">
+                            <div class="avatar">{{ x.user_id.name|first }}</div>
+                            <div><span style="color:var(--ink);font-weight:600">{{ x.user_id.name }}</span><span class="sub">{{ x.user_id.email }}</span></div>
+                        </div>
+                    </td>
+                    <td><span style="color:var(--ink);font-weight:600">{{ x.police_id.name }}</span><span class="sub">{{ x.police_id.adrs }}</span></td>
+                    <td class="wrap" style="max-width:480px"><i class="fa fa-quote-left" style="color:#cbd5e1;margin-right:6px"></i>{{ x.report }}</td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="empty"><i class="fa fa-comments"></i><b>No feedback yet</b>Citizens can leave feedback after a case is closed.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
 {% endblock %}
